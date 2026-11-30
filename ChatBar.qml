@@ -5,7 +5,7 @@ import Quickshell.Io
 import qs.Commons
 
 // The Jarvis bar along the bottom: an orb that breathes while idle and spins
-// while thinking, an input, a mic, suggestion chips, and an answer panel that
+// while thinking, an input, a mic, and an answer panel that
 // grows up out of the bar.
 //
 // Questions go to the assistant picked in Settings > Accounts, using the login
@@ -37,7 +37,6 @@ Item {
   property string typed: ""
   readonly property bool hasAnswer: typed.length > 0 || thinking
   readonly property bool inputFocused: input.activeFocus
-  property var suggestions: ["What do I need to do today?", "How much screen time today?", "How are my stocks doing?"]
   property string source: ""          // "claude" or "local", for the label on the answer
   property var turns: []              // [{ q, a }], the last few, sent along for follow-ups
 
@@ -343,37 +342,6 @@ Item {
       MouseArea { id: closeArea; anchors.fill: parent; anchors.margins: -bar.t.px(6); hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: bar.clear() }
     }
   }
-
-  // Suggestions above the field while it is focused and empty.
-  Row {
-    anchors.left: field.left
-    anchors.leftMargin: bar.t.px(64)
-    anchors.bottom: field.top
-    anchors.bottomMargin: bar.t.px(12)
-    spacing: bar.t.px(8)
-    readonly property bool on: input.activeFocus && !input.text.length && !bar.hasAnswer
-    opacity: on ? 1 : 0
-    visible: opacity > 0
-    transform: Translate { y: parent.on ? 0 : bar.t.px(6) }
-    Behavior on opacity { NumberAnimation { duration: Style.duration(160); easing.type: Easing.OutCubic } }
-    Repeater {
-      model: bar.suggestions
-      Rectangle {
-        required property string modelData
-        height: bar.t.px(28)
-        width: sText.implicitWidth + bar.t.px(22)
-        radius: height / 2
-        color: sh.hovered ? bar.t.raised : bar.t.surface
-        border.width: 1
-        border.color: sh.hovered ? bar.t.borderStrong : bar.t.border
-        Behavior on color { ColorAnimation { duration: Style.duration(120) } }
-        JText { id: sText; t: bar.t; anchors.centerIn: parent; text: parent.modelData; size: 11; color: bar.t.textDim }
-        HoverHandler { id: sh; cursorShape: Qt.PointingHandCursor }
-        TapHandler { onTapped: bar.ask(parent.modelData) }
-      }
-    }
-  }
-
 
   Rectangle {
     id: field
