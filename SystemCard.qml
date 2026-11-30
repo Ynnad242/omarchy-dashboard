@@ -87,9 +87,9 @@ GlassCard {
         id: mname
         t: card.t
         anchors.left: micon.right
-        anchors.leftMargin: card.t.px(10)
+        anchors.leftMargin: card.t.px(12)
         anchors.right: parent.right
-        anchors.rightMargin: card.t.px(10)
+        anchors.rightMargin: card.t.px(12)
         y: card.t.px(11)
         text: card.mouse ? card.mouse.name : ""
         size: 11
@@ -102,7 +102,7 @@ GlassCard {
         anchors.top: mname.bottom
         anchors.topMargin: card.t.px(2)
         text: card.mouse ? card.mouse.dpi + " DPI  ·  " + card.mouse.profile : ""
-        size: 9.5
+        size: 9
         color: card.t.textFaint
       }
       // Battery bar
@@ -111,7 +111,7 @@ GlassCard {
         anchors.right: batt.left
         anchors.rightMargin: card.t.px(8)
         anchors.top: mmeta.bottom
-        anchors.topMargin: card.t.px(5)
+        anchors.topMargin: card.t.px(4)
         height: card.t.px(4)
         radius: height / 2
         color: card.t.inkA(0.07)
@@ -127,11 +127,11 @@ GlassCard {
         id: batt
         t: card.t
         anchors.right: parent.right
-        anchors.rightMargin: card.t.px(10)
+        anchors.rightMargin: card.t.px(12)
         anchors.verticalCenter: mmeta.bottom
         anchors.verticalCenterOffset: card.t.px(7)
         text: card.mouse ? card.mouse.battery + "%" : ""
-        size: 9.5
+        size: 9
         color: card.t.textDim
       }
       HoverHandler { id: mh; cursorShape: Qt.PointingHandCursor }

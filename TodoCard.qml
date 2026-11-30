@@ -39,7 +39,7 @@ GlassCard {
   iconColor: t.green
 
   headerExtra: [
-    JText { t: card.t; text: card.doneCount + " of " + card.total + " done"; size: 10.5; color: card.t.textFaint }
+    JText { t: card.t; text: card.doneCount + " of " + card.total + " done"; size: 11; color: card.t.textFaint }
   ]
 
   function focusInput() { input.forceActiveFocus() }
@@ -119,7 +119,7 @@ GlassCard {
             t: card.t
             anchors.centerIn: parent
             text: ""
-            size: 9.5
+            size: 9
             color: card.t.base
             scale: row.done ? 1 : 0.4
             opacity: row.done ? 1 : 0
@@ -132,12 +132,12 @@ GlassCard {
           id: label
           t: card.t
           anchors.left: box.right
-          anchors.leftMargin: card.t.px(10)
+          anchors.leftMargin: card.t.px(12)
           anchors.right: due.left
           anchors.rightMargin: card.t.px(8)
           anchors.verticalCenter: parent.verticalCenter
           text: row.title
-          size: 11.5
+          size: 11
           color: row.done ? card.t.textFaint : card.t.text
           Behavior on color { ColorAnimation { duration: Style.duration(160) } }
 
@@ -159,7 +159,7 @@ GlassCard {
           anchors.verticalCenter: parent.verticalCenter
           readonly property string st: card.dueState(row.due)
           text: card.dueLabel(row.due)
-          size: 9.5
+          size: 9
           color: row.done ? card.t.textFaint : st === "overdue" ? card.t.red : st === "today" ? card.t.yellow : card.t.textFaint
         }
 
@@ -200,18 +200,18 @@ GlassCard {
       border.color: input.activeFocus ? card.t.borderStrong : card.t.border
       Behavior on border.color { ColorAnimation { duration: Style.duration(140) } }
 
-      JText { id: plus; t: card.t; x: card.t.px(12); anchors.verticalCenter: parent.verticalCenter; text: ""; size: 10; color: card.t.textFaint }
+      JText { id: plus; t: card.t; x: card.t.px(12); anchors.verticalCenter: parent.verticalCenter; text: ""; size: 11; color: card.t.textFaint }
 
       TextInput {
         id: input
         anchors.left: plus.right
-        anchors.leftMargin: card.t.px(10)
+        anchors.leftMargin: card.t.px(12)
         anchors.right: parent.right
-        anchors.rightMargin: card.t.px(10)
+        anchors.rightMargin: card.t.px(12)
         anchors.verticalCenter: parent.verticalCenter
         color: card.t.text
         font.family: card.t.font
-        font.pixelSize: card.t.px(11.5)
+        font.pixelSize: card.t.px(11)
         selectionColor: card.t.alpha(card.t.accent, 0.4)
         clip: true
         maximumLength: 200
@@ -226,7 +226,7 @@ GlassCard {
           anchors.fill: parent
           visible: !input.text.length
           text: "Add a task…"
-          size: 11.5
+          size: 11
           color: card.t.textFaint
         }
       }

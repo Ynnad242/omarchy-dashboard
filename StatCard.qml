@@ -41,8 +41,8 @@ GlassCard {
       anchors.right: parent.right
       anchors.top: parent.top
       text: stat.model.title || ""
-      size: 12
-      font.weight: Font.Medium
+      size: 13
+      font.weight: Font.DemiBold
       color: stat.t.textDim
     }
 
@@ -51,11 +51,10 @@ GlassCard {
       t: stat.t
       anchors.left: parent.left
       anchors.top: label.bottom
-      anchors.topMargin: stat.t.px(10)
+      anchors.topMargin: stat.t.px(12)
       text: stat.format(stat.model.kind, (stat.model.value || 0) * stat.ease(stat.progress * 1.25))
       size: stat.model.kind === "text" ? 20 : 28
       font.weight: Font.DemiBold
-      font.letterSpacing: -0.6
       color: stat.model.kind === "text" ? stat.t.textFaint : stat.t.text
     }
 

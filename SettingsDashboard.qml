@@ -12,15 +12,15 @@ Item {
   property var t
   property var app
   property bool shown: false
-  readonly property real gap: t.px(18)
+  readonly property real gap: t.px(16)
 
   readonly property var groups: [
-    { title: "STATS", items: [
+    { title: "Stats", items: [
       { key: "stat-screen", label: "Screen time today" },
       { key: "stat-tasks", label: "Done today" },
       { key: "stat-inbox", label: "Email" },
       { key: "stat-stocks", label: "Watchlist today" } ] },
-    { title: "CARDS", items: [
+    { title: "Cards", items: [
       { key: "screentime", label: "Screen time chart", hint: "Day, week and month, with your top apps" },
       { key: "today", label: "Today", hint: "Tasks due today" },
       { key: "mail", label: "Important email", hint: "Needs an email account (Accounts)" },
@@ -29,7 +29,7 @@ Item {
       { key: "home", label: "Home: Govee lamps and purifier", hint: "Hide it if you don't have Govee devices" },
       { key: "music", label: "Music", hint: "What's playing in Spotify, with play, pause, back and skip" },
       { key: "system", label: "System", hint: "CPU, memory and disk" } ] },
-    { title: "PAGES", items: [
+    { title: "Pages", items: [
       { key: "stocksPage", label: "Stocks page", hint: "Also hides it from the side bar" } ] }
   ]
   function on(key) { return pane.app ? pane.app.shows(key) : true }
@@ -64,7 +64,7 @@ Item {
             width: col.width
             spacing: pane.t.px(2)
             Item { width: 1; height: grp.index ? pane.t.px(10) : 0 }
-            JText { t: pane.t; text: grp.modelData.title; size: 10.5; font.weight: Font.DemiBold; font.letterSpacing: 0.5; color: pane.t.textFaint }
+            JText { t: pane.t; text: grp.modelData.title; size: 11; font.weight: Font.DemiBold; color: pane.t.textFaint }
             Repeater {
               model: grp.modelData.items
               SRow {
@@ -177,7 +177,7 @@ Item {
           Behavior on width { NumberAnimation { duration: Style.duration(220); easing.type: Easing.OutQuart } }
           Behavior on height { NumberAnimation { duration: Style.duration(220); easing.type: Easing.OutQuart } }
           Behavior on scale { NumberAnimation { duration: Style.duration(140) } }
-          JText { t: pane.t; anchors.centerIn: parent; width: parent.width - pane.t.px(6); horizontalAlignment: Text.AlignHCenter; text: sketch.names[tile.key] || ""; size: 9.5; color: tile.dragging ? pane.t.text : pane.t.textFaint; elide: Text.ElideRight }
+          JText { t: pane.t; anchors.centerIn: parent; width: parent.width - pane.t.px(6); horizontalAlignment: Text.AlignHCenter; text: sketch.names[tile.key] || ""; size: 9; color: tile.dragging ? pane.t.text : pane.t.textFaint; elide: Text.ElideRight }
           MouseArea {
             id: grab
             anchors.fill: parent
@@ -212,7 +212,7 @@ Item {
       anchors.topMargin: pane.t.px(8)
       anchors.horizontalCenter: parent.horizontalCenter
       text: "Drag a card to move it. It snaps into a row, or onto a new row above or below."
-      size: 10
+      size: 11
       color: pane.t.textFaint
     }
   }

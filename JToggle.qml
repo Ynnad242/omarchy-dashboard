@@ -22,7 +22,7 @@ Item {
   Rectangle {
     visible: tg.activeFocus
     anchors.fill: parent
-    anchors.margins: -tg.t.px(3)
+    anchors.margins: -tg.t.px(4)
     radius: tg.t.swiss ? 0 : height / 2
     color: "transparent"
     border.width: tg.t.px(2)

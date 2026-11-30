@@ -72,7 +72,7 @@ Item {
 
   function focusInput() { input.forceActiveFocus() }
 
-  readonly property real gap: t.px(18)
+  readonly property real gap: t.px(16)
 
   // ---- The list --------------------------------------------------------------
   GlassCard {
@@ -152,7 +152,7 @@ Item {
           anchors.right: parent.right
           anchors.rightMargin: page.t.px(8)
           anchors.verticalCenter: parent.verticalCenter
-          spacing: page.t.px(5)
+          spacing: page.t.px(4)
           Repeater {
             model: [{ k: "today", l: "Today" }, { k: "tomorrow", l: "Tomorrow" }, { k: "week", l: "This week" }, { k: "none", l: "No date" }]
             Rectangle {
@@ -165,7 +165,7 @@ Item {
               border.width: 1
               border.color: on ? page.t.borderStrong : "transparent"
               Behavior on color { ColorAnimation { duration: Style.duration(140) } }
-              JText { id: dl; t: page.t; anchors.centerIn: parent; text: parent.modelData.l; size: 10; color: parent.on ? page.t.text : page.t.textDim }
+              JText { id: dl; t: page.t; anchors.centerIn: parent; text: parent.modelData.l; size: 11; color: parent.on ? page.t.text : page.t.textDim }
               HoverHandler { id: dh; cursorShape: Qt.PointingHandCursor }
               TapHandler { onTapped: page.newDue = parent.modelData.k }
             }
@@ -218,7 +218,7 @@ Item {
 
           Rectangle {
             anchors.fill: parent
-            anchors.bottomMargin: page.t.px(3)
+            anchors.bottomMargin: page.t.px(4)
             radius: page.t.radiusSmall
             color: rh.hovered ? page.t.inkA(0.045) : "transparent"
             Behavior on color { ColorAnimation { duration: Style.duration(120) } }
@@ -239,7 +239,7 @@ Item {
               t: page.t
               anchors.centerIn: parent
               text: ""
-              size: 10
+              size: 11
               color: page.t.base
               scale: row.done ? 1 : 0.4
               opacity: row.done ? 1 : 0
@@ -260,7 +260,7 @@ Item {
             anchors.rightMargin: page.t.px(12)
             anchors.verticalCenter: box.verticalCenter
             text: row.title
-            size: 12.5
+            size: 13
             color: row.done ? page.t.textFaint : page.t.text
             Behavior on color { ColorAnimation { duration: Style.duration(160) } }
             Rectangle {
@@ -280,7 +280,7 @@ Item {
             anchors.fill: label
             color: page.t.text
             font.family: page.t.font
-            font.pixelSize: page.t.px(12.5)
+            font.pixelSize: page.t.px(13)
             selectionColor: page.t.alpha(page.t.accent, 0.4)
             verticalAlignment: TextInput.AlignVCenter
             clip: true
@@ -305,7 +305,7 @@ Item {
             radius: height / 2
             color: duh.hovered ? page.t.inkA(0.06) : "transparent"
             border.width: 0
-            JText { id: dueText; t: page.t; anchors.centerIn: parent; text: row.due ? page.dueLabel(row.due) : "No date"; size: 10; color: dueTag.tone }
+            JText { id: dueText; t: page.t; anchors.centerIn: parent; text: row.due ? page.dueLabel(row.due) : "No date"; size: 11; color: dueTag.tone }
             HoverHandler { id: duh; cursorShape: Qt.PointingHandCursor }
             TapHandler { onTapped: page.redated(row.index, page.nextDue(row.due)) }
           }
@@ -335,7 +335,7 @@ Item {
         visible: { page.rev; return page.count(page.passes) === 0 }
         t: page.t
         text: page.filter === "done" ? "Nothing finished yet." : page.todos && page.todos.count ? "Nothing here. Nice." : "No tasks yet. Type one above and press Enter."
-        size: 12
+        size: 13
         color: page.t.textFaint
       }
     }
@@ -372,10 +372,10 @@ Item {
       }
       Column {
         anchors.left: ring.right
-        anchors.leftMargin: page.t.px(28)
+        anchors.leftMargin: page.t.px(32)
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        spacing: page.t.px(14)
+        spacing: page.t.px(16)
         opacity: progressCard.ease(progressCard.progress * 1.5)
 
         component Line: Row {
@@ -383,9 +383,9 @@ Item {
           property color tone: page.t.text
           property string label: ""
           property string value: ""
-          spacing: page.t.px(10)
-          JText { t: page.t; width: page.t.px(18); text: parent.glyph; size: 12; color: parent.tone }
-          JText { t: page.t; width: page.t.px(140); text: parent.label; size: 11.5; color: page.t.textDim }
+          spacing: page.t.px(12)
+          JText { t: page.t; width: page.t.px(18); text: parent.glyph; size: 13; color: parent.tone }
+          JText { t: page.t; width: page.t.px(140); text: parent.label; size: 11; color: page.t.textDim }
           JText { t: page.t; text: parent.value; size: 13; font.weight: Font.Bold; color: parent.tone }
         }
         Line { glyph: ""; tone: page.t.green; label: "Done today"; value: String(page.todayDone) }
@@ -441,8 +441,8 @@ Item {
             radius: width / 2
             color: parent.st === "overdue" ? page.t.red : parent.st === "today" ? page.t.yellow : page.t.cyan
           }
-          JText { t: page.t; x: page.t.px(14); anchors.verticalCenter: parent.verticalCenter; width: parent.width - x - page.t.px(90); text: parent.modelData.title; size: 11.5 }
-          JText { t: page.t; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; text: page.dueLabel(parent.modelData.due); size: 10; color: page.t.textFaint }
+          JText { t: page.t; x: page.t.px(14); anchors.verticalCenter: parent.verticalCenter; width: parent.width - x - page.t.px(90); text: parent.modelData.title; size: 11 }
+          JText { t: page.t; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; text: page.dueLabel(parent.modelData.due); size: 11; color: page.t.textFaint }
         }
       }
       JText {

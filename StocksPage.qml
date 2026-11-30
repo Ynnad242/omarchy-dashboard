@@ -49,7 +49,7 @@ Item {
   }
   function focusSearch() { searchInput.forceActiveFocus() }
 
-  readonly property real gap: t.px(18)
+  readonly property real gap: t.px(16)
 
   // ---- Watchlist + search --------------------------------------------------
   GlassCard {
@@ -81,7 +81,7 @@ Item {
         JText {
           t: page.t
           text: page.live ? "Live · every " + page.every + "s" : "Market closed"
-          size: 9.5
+          size: 9
           color: page.live ? page.t.green : page.t.textFaint
         }
       }
@@ -106,13 +106,13 @@ Item {
         TextInput {
           id: searchInput
           anchors.left: glass.right
-          anchors.leftMargin: page.t.px(10)
+          anchors.leftMargin: page.t.px(12)
           anchors.right: spinner.left
           anchors.rightMargin: page.t.px(8)
           anchors.verticalCenter: parent.verticalCenter
           color: page.t.text
           font.family: page.t.font
-          font.pixelSize: page.t.px(12.5)
+          font.pixelSize: page.t.px(13)
           selectionColor: page.t.alpha(page.t.accent, 0.4)
           maximumLength: 60
           Accessible.role: Accessible.EditableText
@@ -130,7 +130,7 @@ Item {
             anchors.fill: parent
             visible: !searchInput.text.length
             text: "Search a stock, ETF or crypto…"
-            size: 12.5
+            size: 13
             color: page.t.textFaint
           }
         }
@@ -151,12 +151,12 @@ Item {
       ListView {
         id: list
         anchors.top: searchBox.bottom
-        anchors.topMargin: page.t.px(10)
+        anchors.topMargin: page.t.px(12)
         anchors.bottom: footerNote.top
         anchors.bottomMargin: page.t.px(6)
         width: parent.width
         clip: true
-        spacing: page.t.px(3)
+        spacing: page.t.px(4)
         model: page.watchlist
         boundsBehavior: Flickable.StopAtBounds
 
@@ -200,13 +200,13 @@ Item {
             anchors.topMargin: page.t.px(2)
             width: spark.x - x - page.t.px(8)
             text: row.q ? row.q.name : page.failed.indexOf(row.modelData) >= 0 ? "No data" : "Loading…"
-            size: 9.5
+            size: 9
             color: page.t.textFaint
           }
           Sparkline {
             id: spark
             anchors.right: priceCol.left
-            anchors.rightMargin: page.t.px(10)
+            anchors.rightMargin: page.t.px(12)
             anchors.verticalCenter: parent.verticalCenter
             width: page.t.px(80)
             height: page.t.px(30)
@@ -220,14 +220,14 @@ Item {
             anchors.right: parent.right
             anchors.rightMargin: rh.hovered ? page.t.px(34) : page.t.px(12)
             anchors.verticalCenter: parent.verticalCenter
-            spacing: page.t.px(3)
+            spacing: page.t.px(4)
             Behavior on anchors.rightMargin { NumberAnimation { duration: Style.duration(140) } }
             LiveNumber {
               anchors.right: parent.right
               t: page.t
               value: row.q && row.q.price !== null ? row.q.price : NaN
               format: function(v) { return page.money(v, row.q ? row.q.currency : "USD") }
-              size: 12
+              size: 13
               font.weight: Font.DemiBold
             }
             Rectangle {
@@ -237,7 +237,7 @@ Item {
               radius: page.t.px(5)
               color: "transparent"
               Behavior on color { ColorAnimation { duration: Style.duration(300) } }
-              JText { id: pctText; t: page.t; anchors.centerIn: parent; text: row.q ? page.pct(row.q.pct) : ""; size: 9.5; color: row.upDay ? page.t.green : page.t.red }
+              JText { id: pctText; t: page.t; anchors.centerIn: parent; text: row.q ? page.pct(row.q.pct) : ""; size: 9; color: row.upDay ? page.t.green : page.t.red }
             }
           }
           // Remove
@@ -324,16 +324,16 @@ Item {
               height: page.t.px(44)
               radius: page.t.px(8)
               color: cur || resh.hovered ? page.t.raised : "transparent"
-              JText { id: rs; t: page.t; x: page.t.px(10); y: page.t.px(6); width: page.t.px(90); text: res.modelData.symbol; size: 12; font.weight: Font.Bold }
-              JText { t: page.t; x: rs.x; anchors.top: rs.bottom; anchors.topMargin: page.t.px(1); width: parent.width - x - addTag.width - page.t.px(20); text: res.modelData.name + "  ·  " + res.modelData.exchange + " " + res.modelData.kind; size: 9.5; color: page.t.textFaint }
+              JText { id: rs; t: page.t; x: page.t.px(10); y: page.t.px(6); width: page.t.px(90); text: res.modelData.symbol; size: 13; font.weight: Font.Bold }
+              JText { t: page.t; x: rs.x; anchors.top: rs.bottom; anchors.topMargin: page.t.px(1); width: parent.width - x - addTag.width - page.t.px(20); text: res.modelData.name + "  ·  " + res.modelData.exchange + " " + res.modelData.kind; size: 9; color: page.t.textFaint }
               JText {
                 id: addTag
                 t: page.t
                 anchors.right: parent.right
-                anchors.rightMargin: page.t.px(10)
+                anchors.rightMargin: page.t.px(12)
                 anchors.verticalCenter: parent.verticalCenter
                 text: res.have ? " Added" : " Add"
-                size: 10
+                size: 11
                 color: res.have ? page.t.green : page.t.accent
               }
               HoverHandler { id: resh; cursorShape: Qt.PointingHandCursor }
@@ -381,7 +381,7 @@ Item {
         id: bigSym
         t: page.t
         text: page.selected || "Pick a stock"
-        size: 22
+        size: 20
         font.weight: Font.Bold
       }
       JText {
@@ -408,14 +408,13 @@ Item {
         id: priceRow
         anchors.top: bigSym.bottom
         anchors.topMargin: page.t.px(6)
-        spacing: page.t.px(14)
+        spacing: page.t.px(16)
         LiveNumber {
           t: page.t
           value: chartCard.livePrice
           format: function(v) { return page.money(v, chartCard.c ? chartCard.c.currency : "USD") }
-          size: 34
+          size: 32
           font.weight: Font.Bold
-          font.letterSpacing: -1
         }
         Column {
           anchors.bottom: parent.bottom
@@ -424,14 +423,14 @@ Item {
             t: page.t
             visible: !isNaN(chartCard.livePrice) && chartCard.basePrice > 0
             text: (chartCard.up ? "▲ " : "▼ ") + Math.abs(chartCard.chg).toFixed(2) + "  (" + page.pct(chartCard.chgPct) + ")"
-            size: 12.5
+            size: 13
             font.weight: Font.DemiBold
             color: chartCard.up ? page.t.green : page.t.red
           }
           JText {
             t: page.t
             text: { switch (page.range) { case "1d": return "today"; case "5d": return "past 5 days"; case "1mo": return "past month"; case "6mo": return "past 6 months"; case "1y": return "past year"; default: return "past 5 years" } }
-            size: 9.5
+            size: 9
             color: page.t.textFaint
           }
         }
@@ -441,7 +440,7 @@ Item {
         id: bigChart
         t: page.t
         anchors.top: priceRow.bottom
-        anchors.topMargin: page.t.px(14)
+        anchors.topMargin: page.t.px(16)
         anchors.bottom: parent.bottom
         width: parent.width
         key: page.selected + ":" + page.range
@@ -486,7 +485,7 @@ Item {
       property real hi: NaN
       property real now: NaN
       spacing: page.t.px(6)
-      JText { t: page.t; text: rb.label; size: 10; color: page.t.textFaint }
+      JText { t: page.t; text: rb.label; size: 11; color: page.t.textFaint }
       Item {
         width: parent.width
         height: page.t.px(8)
@@ -504,8 +503,8 @@ Item {
       Item {
         width: parent.width
         height: page.t.px(14)
-        JText { t: page.t; text: page.money(rb.lo); size: 9.5; color: page.t.textDim }
-        JText { t: page.t; anchors.right: parent.right; text: page.money(rb.hi); size: 9.5; color: page.t.textDim }
+        JText { t: page.t; text: page.money(rb.lo); size: 9; color: page.t.textDim }
+        JText { t: page.t; anchors.right: parent.right; text: page.money(rb.hi); size: 9; color: page.t.textDim }
       }
     }
 
@@ -513,14 +512,14 @@ Item {
       property string label: ""
       property string value: ""
       spacing: page.t.px(4)
-      JText { t: page.t; text: parent.label; size: 10; color: page.t.textFaint }
+      JText { t: page.t; text: parent.label; size: 11; color: page.t.textFaint }
       JText { t: page.t; text: parent.value; size: 15; font.weight: Font.Bold }
     }
 
     Row {
       anchors.fill: parent
       anchors.topMargin: page.t.px(4)
-      spacing: page.t.px(28)
+      spacing: page.t.px(32)
       readonly property real colW: (width - spacing * 3) / 4
       opacity: statsCard.ease(statsCard.progress * 1.5)
 

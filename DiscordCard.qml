@@ -22,7 +22,7 @@ GlassCard {
       width: mcount.implicitWidth + card.t.px(14)
       radius: height / 2
       color: "transparent"
-      JText { id: mcount; t: card.t; anchors.centerIn: parent; text: card.mentions.length + (card.mentions.length === 1 ? " ping" : " pings") + " today"; size: 9.5; color: card.t.y2k ? card.t.yellow : card.t.red }
+      JText { id: mcount; t: card.t; anchors.centerIn: parent; text: card.mentions.length + (card.mentions.length === 1 ? " ping" : " pings") + " today"; size: 9; color: card.t.y2k ? card.t.yellow : card.t.red }
     }
   ]
 
@@ -59,7 +59,7 @@ GlassCard {
         anchors.topMargin: card.t.px(2)
         width: faces.x - x - card.t.px(10)
         text: card.voice ? (card.voice.server ? card.voice.server + "  \u00b7  " : "") + card.voice.members.length + " in voice" : ""
-        size: 9.5
+        size: 9
         color: card.t.textFaint
       }
       // Faces get smaller as the call grows (28 / 24 / 20px), never overlap,
@@ -68,7 +68,7 @@ GlassCard {
       Row {
         id: faces
         anchors.right: parent.right
-        anchors.rightMargin: card.t.px(10)
+        anchors.rightMargin: card.t.px(12)
         anchors.verticalCenter: parent.verticalCenter
         spacing: card.t.px(4)
         readonly property var members: card.voice ? card.voice.members : []
@@ -110,7 +110,7 @@ GlassCard {
           width: Math.max(faces.face, moreText.implicitWidth + card.t.px(10))
           radius: height / 2
           color: card.t.raised
-          JText { id: moreText; t: card.t; anchors.centerIn: parent; text: "+" + (faces.n - faces.shown); size: 9.5; color: card.t.textDim }
+          JText { id: moreText; t: card.t; anchors.centerIn: parent; text: "+" + (faces.n - faces.shown); size: 9; color: card.t.textDim }
         }
       }
     }
@@ -118,20 +118,20 @@ GlassCard {
     JText {
       visible: card.mentions.length === 0
       anchors.top: voiceBox.bottom
-      anchors.topMargin: card.t.px(18)
+      anchors.topMargin: card.t.px(16)
       width: parent.width
       horizontalAlignment: Text.AlignHCenter
       wrapMode: Text.Wrap
       elide: Text.ElideNone
       t: card.t
       text: "No pings in the last day.\nNeeds desktop notifications on in Discord."
-      size: 10.5
+      size: 11
       color: card.t.textFaint
     }
 
     Flickable {
       anchors.top: voiceBox.bottom
-      anchors.topMargin: card.t.px(10)
+      anchors.topMargin: card.t.px(12)
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.bottom: parent.bottom
@@ -163,14 +163,14 @@ GlassCard {
               id: who
               t: card.t
               anchors.left: av.right
-              anchors.leftMargin: card.t.px(9)
+              anchors.leftMargin: card.t.px(8)
               anchors.right: tm.left
               y: card.t.px(6)
               text: row.modelData.from + "  " + (row.modelData.dm ? "· DM" : "in " + row.modelData.where)
-              size: 10.5
+              size: 11
               font.weight: Font.DemiBold
             }
-            JText { id: tm; t: card.t; anchors.right: parent.right; anchors.rightMargin: card.t.px(6); anchors.verticalCenter: who.verticalCenter; text: row.modelData.time; size: 9.5; color: card.t.textFaint }
+            JText { id: tm; t: card.t; anchors.right: parent.right; anchors.rightMargin: card.t.px(6); anchors.verticalCenter: who.verticalCenter; text: row.modelData.time; size: 9; color: card.t.textFaint }
             JText {
               t: card.t
               anchors.left: who.left
@@ -179,7 +179,7 @@ GlassCard {
               anchors.top: who.bottom
               anchors.topMargin: card.t.px(2)
               text: row.modelData.text
-              size: 10
+              size: 11
               color: card.t.textDim
             }
             HoverHandler { id: hov; cursorShape: Qt.PointingHandCursor }

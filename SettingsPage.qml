@@ -23,7 +23,7 @@ Item {
   signal eraseData()
   onShownChanged: if (shown && app && !app.demo) app.checkShortcut()
 
-  readonly property real gap: t.px(18)
+  readonly property real gap: t.px(16)
   readonly property real tabsH: t.px(34)
   readonly property real bodyY: tabsH + gap
   readonly property real bodyH: height - bodyY
@@ -61,6 +61,21 @@ Item {
   }
 
   // ---- small parts ----------------------------------------------------------------------
+  // A group heading: more space above it than between the rows it heads.
+  component GroupHead: Item {
+    property string text: ""
+    property bool first: false
+    width: parent ? parent.width : 0
+    height: page.t.px(first ? 20 : 36)
+    JText {
+      anchors.bottom: parent.bottom
+      t: page.t
+      text: parent.text
+      size: 11
+      font.weight: Font.DemiBold
+      color: page.t.textFaint
+    }
+  }
   component Row2: Item {
     id: r
     property string label: ""
@@ -74,7 +89,7 @@ Item {
       y: r.hint.length ? page.t.px(4) : (r.height - height) / 2
       width: r.width - slot.width - page.t.px(16)
       text: r.label
-      size: 12.5
+      size: 13
     }
     JText {
       visible: r.hint.length > 0
@@ -83,7 +98,7 @@ Item {
       anchors.topMargin: page.t.px(2)
       width: lab.width
       text: r.hint
-      size: 10.5
+      size: 11
       color: page.t.textDim
     }
     Item {
@@ -111,12 +126,12 @@ Item {
     TextInput {
       id: input
       anchors.fill: parent
-      anchors.leftMargin: page.t.px(10)
-      anchors.rightMargin: page.t.px(10)
+      anchors.leftMargin: page.t.px(12)
+      anchors.rightMargin: page.t.px(12)
       verticalAlignment: TextInput.AlignVCenter
       color: page.t.text
       font.family: page.t.font
-      font.pixelSize: page.t.px(12.5)
+      font.pixelSize: page.t.px(13)
       selectionColor: page.t.alpha(page.t.accent, 0.35)
       clip: true
       maximumLength: 40
@@ -129,7 +144,7 @@ Item {
         visible: !input.text.length
         t: page.t
         text: f.placeholder
-        size: 12.5
+        size: 13
         color: page.t.textFaint
       }
     }
@@ -151,6 +166,7 @@ Item {
       width: parent.width
       spacing: page.t.px(6)
 
+      GroupHead { text: "You"; first: true }
       Row2 {
         label: "Your name"
         hint: "Shown in the greeting"
@@ -175,6 +191,7 @@ Item {
         label: "Show seconds"
         JToggle { t: page.t; on: page.settings.seconds !== false; Accessible.name: "Show seconds"; onFlipped: function(v) { page.setSetting("seconds", v) } }
       }
+      GroupHead { text: "Jarvis" }
       Row2 {
         label: "Keep Jarvis on workspace 1"
         hint: "Moves its window back there if it ends up somewhere else"
@@ -222,8 +239,9 @@ Item {
         hint: "When Jarvis starts, or when you're away from workspace 1"
         JToggle { t: page.t; on: page.settings.autoUpdate !== false; Accessible.name: "Update automatically"; onFlipped: function(v) { page.setSetting("autoUpdate", v) } }
       }
+      GroupHead { text: "Exercise coach" }
       Row2 {
-        label: "Exercise coach"
+        label: "Nudge me to move"
         hint: "A short set after too much scrolling"
         JToggle { t: page.t; on: page.coach ? page.coach.enabled : true; Accessible.name: "Exercise coach"; onFlipped: function(v) { if (page.coach) page.coach.setOption("enabled", v) } }
       }
@@ -270,7 +288,7 @@ Item {
           wrapMode: Text.Wrap
           elide: Text.ElideNone
           text: "Everything Jarvis records stays on this computer, in ~/.local/state/jarvis and ~/.config/jarvis. These online services are only asked for data while workspace 1 is on screen, and the AI assistant only when you ask it something:"
-          size: 11.5
+          size: 11
           color: page.t.textDim
           lineHeight: 1.2
         }
@@ -323,7 +341,7 @@ Item {
             anchors.centerIn: parent
             t: page.t
             text: erase.done ? "Erased" : eraseArea.pressed || erase.hold > 0 ? "Keep holding…" : "Hold to erase screen time, coach history and caches"
-            size: 11.5
+            size: 11
             color: page.t.red
           }
           NumberAnimation {
@@ -353,7 +371,7 @@ Item {
           wrapMode: Text.Wrap
           elide: Text.ElideNone
           text: "Tasks, your watchlist and these settings are kept. Delete ~/.local/state/jarvis and ~/.config/jarvis to remove everything."
-          size: 10.5
+          size: 11
           color: page.t.textDim
         }
       }
@@ -445,7 +463,7 @@ Item {
       visible: page.styleTab === "presets"
       width: parent.width
       columns: 9
-      spacing: page.t.px(14)
+      spacing: page.t.px(16)
       readonly property real tileW: (width - spacing * (columns - 1)) / columns
       readonly property real tileH: Math.max(page.t.px(60), tileW * 0.62)
 
@@ -472,7 +490,7 @@ Item {
             width: parent.width
             t: page.t
             text: tile.modelData.label + (tile.active ? "  ✓" : tile.base ? "  ✓ + your colors" : "")
-            size: 11.5
+            size: 11
             font.weight: tile.base ? Font.DemiBold : Font.Normal
             color: tile.base ? page.t.text : page.t.textDim
           }
@@ -488,7 +506,7 @@ Item {
       visible: page.styleTab === "mine"
       width: parent.width
       columns: 9
-      spacing: page.t.px(14)
+      spacing: page.t.px(16)
       readonly property real tileW: tiles.tileW
       // More than a row of saved themes: shrink the tiles to fit them all.
       readonly property int rows: Math.ceil((page.t.saved.length + 1) / columns)
@@ -518,7 +536,7 @@ Item {
             anchors.centerIn: parent
             t: page.t
             text: "+  Save current"
-            size: 12
+            size: 13
             color: page.t.textDim
           }
           // Naming the theme, inline.
@@ -542,7 +560,7 @@ Item {
                 verticalAlignment: TextInput.AlignVCenter
                 color: page.t.text
                 font.family: page.t.font
-                font.pixelSize: page.t.px(12)
+                font.pixelSize: page.t.px(13)
                 maximumLength: 30
                 clip: true
                 Accessible.role: Accessible.EditableText
@@ -555,10 +573,10 @@ Item {
                 Keys.onReturnPressed: done(true)
                 Keys.onEnterPressed: done(true)
                 Keys.onEscapePressed: done(false)
-                JText { anchors.fill: parent; visible: !nameInput.text.length; t: page.t; text: page.t.uniqueName(); size: 12; color: page.t.textFaint }
+                JText { anchors.fill: parent; visible: !nameInput.text.length; t: page.t; text: page.t.uniqueName(); size: 13; color: page.t.textFaint }
               }
             }
-            JText { t: page.t; width: parent.width; horizontalAlignment: Text.AlignHCenter; text: "Enter to save · Esc to cancel"; size: 10; color: page.t.textFaint }
+            JText { t: page.t; width: parent.width; horizontalAlignment: Text.AlignHCenter; text: "Enter to save · Esc to cancel"; size: 11; color: page.t.textFaint }
           }
           HoverHandler { id: addHover; cursorShape: page.naming ? Qt.IBeamCursor : Qt.PointingHandCursor }
           TapHandler { enabled: !page.naming; onTapped: page.naming = true }
@@ -631,7 +649,7 @@ Item {
               Column {
                 anchors.centerIn: parent
                 spacing: page.t.px(8)
-                JText { t: page.t; anchors.horizontalCenter: parent.horizontalCenter; text: "Delete “" + stile.modelData.name + "”?"; size: 11.5; color: "white" }
+                JText { t: page.t; anchors.horizontalCenter: parent.horizontalCenter; text: "Delete “" + stile.modelData.name + "”?"; size: 11; color: "white" }
                 Row {
                   anchors.horizontalCenter: parent.horizontalCenter
                   spacing: page.t.px(8)
@@ -659,7 +677,7 @@ Item {
             width: parent.width
             t: page.t
             text: stile.modelData.name + (stile.active ? "  ✓" : "")
-            size: 11.5
+            size: 11
             font.weight: stile.active ? Font.DemiBold : Font.Normal
             color: stile.active ? page.t.text : page.t.textDim
           }
@@ -700,7 +718,7 @@ Item {
         visible: Object.keys(page.t.custom || {}).length > 0
         t: page.t
         text: "Reset all"
-        size: 11.5
+        size: 11
         color: resetHover.hovered ? page.t.text : page.t.textFaint
         Accessible.role: Accessible.Button
         Accessible.name: "Reset all colors"
@@ -750,7 +768,7 @@ Item {
             width: page.t.px(96)
             anchors.verticalCenter: parent.verticalCenter
             text: crow.modelData.label
-            size: 12.5
+            size: 13
           }
           // The color in use now.
           Rectangle {
@@ -794,7 +812,7 @@ Item {
           Field {
             id: hex
             anchors.left: swatches.right
-            anchors.leftMargin: page.t.px(14)
+            anchors.leftMargin: page.t.px(16)
             anchors.verticalCenter: parent.verticalCenter
             width: page.t.px(96)
             text: crow.custom ? page.t.custom[crow.modelData.key] : ""
@@ -814,7 +832,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             t: page.t
             text: "Reset"
-            size: 11.5
+            size: 11
             color: rh.hovered ? page.t.text : page.t.textDim
             Accessible.role: Accessible.Button
             Accessible.name: "Reset " + crow.modelData.label

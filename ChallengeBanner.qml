@@ -42,7 +42,7 @@ Item {
         t: banner.t
         anchors.centerIn: parent
         text: String.fromCodePoint(0xF01E5) + " MOVE"
-        size: 9.5
+        size: 9
         font.weight: Font.Bold
         font.letterSpacing: 1
         color: banner.tone
@@ -52,9 +52,9 @@ Item {
     // Message
     Row {
       anchors.left: chip.right
-      anchors.leftMargin: banner.t.px(10)
+      anchors.leftMargin: banner.t.px(12)
       anchors.right: actions.left
-      anchors.rightMargin: banner.t.px(10)
+      anchors.rightMargin: banner.t.px(12)
       anchors.verticalCenter: parent.verticalCenter
       spacing: banner.t.px(8)
       clip: true
@@ -62,20 +62,20 @@ Item {
       JText {
         t: banner.t
         text: banner.ch ? banner.ch.reps + " " + banner.ch.unit : ""
-        size: 12.5
+        size: 13
         font.weight: Font.Bold
       }
       JText {
         t: banner.t
         text: banner.ch ? "·  " + banner.ch.minutes + " min on " + banner.ch.site : ""
-        size: 10.5
+        size: 11
         color: banner.t.textDim
       }
       JText {
         t: banner.t
         visible: !!banner.ch && banner.ch.tip.length > 0
         text: banner.ch ? "·  " + banner.ch.tip : ""
-        size: 10.5
+        size: 11
         color: banner.t.textFaint
       }
     }
@@ -97,7 +97,7 @@ Item {
         border.width: 1
         border.color: banner.t.inkA(0.12)
         Behavior on color { ColorAnimation { duration: Style.duration(120) } }
-        JText { id: swapText; t: banner.t; anchors.centerIn: parent; text: "Swap"; size: 10; color: banner.t.textDim }
+        JText { id: swapText; t: banner.t; anchors.centerIn: parent; text: "Swap"; size: 11; color: banner.t.textDim }
         HoverHandler { id: swapHover; cursorShape: Qt.PointingHandCursor }
         TapHandler { onTapped: banner.coach.swap() }
       }
@@ -125,7 +125,7 @@ Item {
           t: banner.t
           anchors.centerIn: parent
           text: holdArea.pressed ? "Keep holding…" : "  Hold when done"
-          size: 10
+          size: 11
           font.weight: Font.DemiBold
           color: banner.t.green
         }

@@ -24,7 +24,7 @@ GlassCard {
     JText {
       t: card.t
       text: Qt.formatDate(card.now, "dddd, d MMM")
-      size: 10.5
+      size: 11
       color: card.t.textFaint
     }
   ]
@@ -34,13 +34,13 @@ GlassCard {
     t: card.t
     width: parent.width
     text: card.calendarNote
-    size: 10.5
+    size: 11
     color: card.t.textFaint
   }
 
   Flickable {
     anchors.fill: parent
-    anchors.topMargin: calNote.height + card.t.px(10)
+    anchors.topMargin: calNote.height + card.t.px(12)
     contentHeight: list.height
     clip: true
     boundsBehavior: Flickable.StopAtBounds
@@ -48,7 +48,7 @@ GlassCard {
     Column {
       id: list
       width: parent.width
-      spacing: card.t.px(9)
+      spacing: card.t.px(8)
 
       Repeater {
         model: card.items
@@ -74,7 +74,7 @@ GlassCard {
             width: card.t.px(44)
             height: card.t.px(20)
             text: row.modelData.start || "\uf0ae"
-            size: 10.5
+            size: 11
             color: row.live ? card.t.text : card.t.textFaint
           }
 
@@ -105,7 +105,7 @@ GlassCard {
               y: card.t.px(9)
               width: parent.width - x - card.t.px(70)
               text: row.modelData.title
-              size: 12
+              size: 13
               font.weight: Font.DemiBold
               font.strikeout: row.modelData.kind === "task" && row.modelData.done === true
             }
@@ -113,10 +113,10 @@ GlassCard {
               t: card.t
               x: card.t.px(20)
               anchors.top: itemTitle.bottom
-              anchors.topMargin: card.t.px(3)
+              anchors.topMargin: card.t.px(4)
               width: parent.width - x - card.t.px(70)
               text: (row.modelData.kind === "task" ? "Task" : row.modelData.start + " – " + row.modelData.end) + (row.modelData.where ? "  ·  " + row.modelData.where : "")
-              size: 10
+              size: 11
               color: card.t.textFaint
             }
 
@@ -151,7 +151,7 @@ GlassCard {
                   }
                 }
               }
-              JText { id: nowText; t: card.t; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; text: "Now"; size: 10; color: row.tone; font.weight: Font.DemiBold }
+              JText { id: nowText; t: card.t; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; text: "Now"; size: 11; color: row.tone; font.weight: Font.DemiBold }
             }
 
             // Avatars of who's in it.
@@ -163,7 +163,7 @@ GlassCard {
               spacing: -card.t.px(6)
               Repeater {
                 model: row.modelData.who || []
-                Avatar { required property var modelData; required property int index; t: card.t; name: modelData; seed: index; size: 22 }
+                Avatar { required property var modelData; required property int index; t: card.t; name: modelData; seed: index; size: 20 }
               }
             }
 

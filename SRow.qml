@@ -20,7 +20,7 @@ Item {
     y: r.hint.length ? r.t.px(4) : (r.height - height) / 2
     width: r.width - slot.width - r.t.px(16)
     text: r.label
-    size: 12.5
+    size: 13
   }
   JText {
     id: hintText
@@ -33,7 +33,7 @@ Item {
     elide: Text.ElideNone
     maximumLineCount: 3
     text: r.hint
-    size: 10.5
+    size: 11
     color: r.hintColor
   }
   Item {

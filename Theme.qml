@@ -19,6 +19,18 @@ QtObject {
   property real u: 1
   function px(v) { return Math.round(v * t.u) }
 
+  // One type scale (about 1.2x per step) and one spacing scale; every text
+  // size and gap in Jarvis comes from these. Three text values (text,
+  // textDim, textFaint) and three weights (Normal, DemiBold, Bold).
+  readonly property var typeScale: [9, 11, 13, 15, 20, 26, 32]
+  readonly property var spaceScale: [2, 4, 6, 8, 12, 16, 24, 32]
+  // Nearest step on the type scale, for sizes that are computed.
+  function typeStep(v) {
+    var s = typeScale, best = s[0]
+    for (var i = 1; i < s.length; i++) if (Math.abs(s[i] - v) < Math.abs(best - v)) best = s[i]
+    return best
+  }
+
   // Follows Settings > Clock everywhere a time is shown.
   property bool clock24: true
   readonly property string timeFmt: clock24 ? "HH:mm" : "h:mm AP"

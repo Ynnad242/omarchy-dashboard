@@ -11,7 +11,7 @@ Text {
   textFormat: Text.PlainText
   color: t ? t.text : "white"
   font.family: t ? (mono ? t.mono : t.font) : "sans-serif"
-  font.pixelSize: t ? t.px(size) : size
+  font.pixelSize: t ? t.px(t.typeStep(size)) : size   // snapped to the type scale
   font.features: { "tnum": 1 }
   elide: Text.ElideRight
   verticalAlignment: Text.AlignVCenter

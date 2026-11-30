@@ -109,7 +109,7 @@ GlassCard {
       anchors.leftMargin: card.t.px(12)
       anchors.right: parent.right
       anchors.verticalCenter: art.verticalCenter
-      spacing: card.t.px(3)
+      spacing: card.t.px(4)
       JText {
         width: parent.width
         t: card.t
@@ -122,7 +122,7 @@ GlassCard {
         width: parent.width
         t: card.t
         text: card.track ? card.track.artist : ""
-        size: 10.5
+        size: 11
         color: card.t.textDim
         elide: Text.ElideRight
       }
@@ -192,7 +192,7 @@ GlassCard {
       MouseArea {
         id: seekArea
         anchors.fill: parent
-        anchors.bottomMargin: card.t.px(10)
+        anchors.bottomMargin: card.t.px(12)
         enabled: !!card.track && card.track.seek
         hoverEnabled: true
         preventStealing: true
@@ -208,7 +208,7 @@ GlassCard {
       id: controls
       anchors.horizontalCenter: parent.horizontalCenter
       anchors.bottom: parent.bottom
-      spacing: card.t.px(18)
+      spacing: card.t.px(16)
 
       component Ctl: Rectangle {
         id: ctl
@@ -247,14 +247,14 @@ GlassCard {
   Column {
     anchors.centerIn: parent
     width: parent.width
-    spacing: card.t.px(10)
+    spacing: card.t.px(12)
     visible: !body.visible
     opacity: card.ease(card.progress * 1.4)
     JText {
       anchors.horizontalCenter: parent.horizontalCenter
       t: card.t
       text: String.fromCodePoint(0xF075A)
-      size: 22
+      size: 20
       color: card.t.textFaint
     }
     JText {

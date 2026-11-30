@@ -77,7 +77,7 @@ Item {
           t: rail.t
           anchors.centerIn: parent
           text: it.modelData.icon
-          size: 14
+          size: 15
           color: it.index === rail.current ? rail.t.text : (h.hovered ? rail.t.textDim : rail.t.textFaint)
           Behavior on color { ColorAnimation { duration: Style.duration(140) } }
         }
@@ -95,7 +95,7 @@ Item {
           border.width: 0
           opacity: h.hovered ? 1 : 0
           Behavior on opacity { NumberAnimation { duration: Style.duration(120) } }
-          JText { id: tip; t: rail.t; anchors.centerIn: parent; text: it.modelData.label + "   " + (it.index + 1); size: 10.5; color: rail.t.base; font.weight: Font.Medium }
+          JText { id: tip; t: rail.t; anchors.centerIn: parent; text: it.modelData.label + "   " + (it.index + 1); size: 11; color: rail.t.base; font.weight: Font.DemiBold }
         }
 
         HoverHandler { id: h; cursorShape: Qt.PointingHandCursor }

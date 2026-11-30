@@ -72,7 +72,8 @@ GlassCard {
 
   headerExtra: [
     Segmented {
-      visible: card.lights.length > 1
+      // Y2K's wide title bar leaves no room for it on a narrow card.
+      visible: card.lights.length > 1 && (!card.t.y2k || card.width > card.t.px(340))
       t: card.t
       options: {
         var o = [{ key: "", label: "Both" }]
@@ -154,7 +155,7 @@ GlassCard {
     border.color: active ? card.t.alpha(tint, 0.6) : card.t.inkA(0.08)
     Behavior on color { ColorAnimation { duration: Style.duration(140) } }
     Behavior on border.color { ColorAnimation { duration: Style.duration(140) } }
-    JText { id: chipText; t: card.t; anchors.centerIn: parent; text: chip.label; size: 10; color: chip.active ? card.t.text : card.t.textDim }
+    JText { id: chipText; t: card.t; anchors.centerIn: parent; text: chip.label; size: 11; color: chip.active ? card.t.text : card.t.textDim }
     HoverHandler { id: chipHover; cursorShape: Qt.PointingHandCursor }
     TapHandler { onTapped: chip.tapped() }
   }
@@ -191,7 +192,7 @@ GlassCard {
         border.width: 1
         border.color: row.on ? card.t.alpha(row.tint, 0.7) : card.t.inkA(0.12)
         Behavior on color { ColorAnimation { duration: Style.duration(260) } }
-        JText { t: card.t; anchors.centerIn: parent; text: ""; size: 12; color: row.on ? Qt.lighter(row.tint, 1.2) : card.t.textFaint }
+        JText { t: card.t; anchors.centerIn: parent; text: ""; size: 13; color: row.on ? Qt.lighter(row.tint, 1.2) : card.t.textFaint }
       }
     }
 
@@ -199,7 +200,7 @@ GlassCard {
     Item {
       id: label
       anchors.left: orb.right
-      anchors.leftMargin: card.t.px(9)
+      anchors.leftMargin: card.t.px(8)
       anchors.verticalCenter: parent.verticalCenter
       width: card.t.px(76)
       height: parent.height
@@ -387,7 +388,7 @@ GlassCard {
         elide: Text.ElideNone
         text: card.searchedLong ? "No Govee lamps found on your network. Turn on LAN Control for them in the Govee Home app."
                                 : "Looking for your lamps… (are they switched on?)"
-        size: 10
+        size: 11
         color: card.t.textFaint
       }
 
@@ -412,9 +413,9 @@ GlassCard {
       visible: card.lampFound
       height: visible ? implicitHeight : 0
       anchors.top: lampList.bottom
-      anchors.topMargin: card.t.px(10)
+      anchors.topMargin: card.t.px(12)
       x: card.t.px(6)
-      spacing: card.t.px(7)
+      spacing: card.t.px(6)
       opacity: card.ease(card.progress * 1.6 - 0.2)
       readonly property real d: card.t.px(20)
       readonly property var ref: card.targetLight || (card.lights.length ? card.lights[0] : null)
@@ -456,7 +457,7 @@ GlassCard {
       visible: card.lampFound
       height: visible ? implicitHeight : 0
       anchors.top: swatches.bottom
-      anchors.topMargin: visible ? card.t.px(9) : 0
+      anchors.topMargin: visible ? card.t.px(8) : 0
       x: card.t.px(6)
       spacing: card.t.px(6)
       opacity: card.ease(card.progress * 1.6 - 0.25)
@@ -474,7 +475,7 @@ GlassCard {
     Rectangle {
       id: divider
       anchors.top: sceneRow.bottom
-      anchors.topMargin: card.t.px(11)
+      anchors.topMargin: card.t.px(12)
       width: parent.width
       height: 1
       color: card.t.inkA(0.07)
@@ -501,7 +502,7 @@ GlassCard {
           : card.home.cloud === "error" ? "Air purifier: " + (card.home.error || "Govee isn't answering")
           : card.home.cloud === "ok" ? "No air purifier found on your Govee account"
           : "Connecting to the air purifier…"
-        size: 10
+        size: 11
         color: card.home.cloud === "error" ? card.t.red : card.t.textFaint
       }
 
@@ -549,12 +550,12 @@ GlassCard {
           id: purName
           t: card.t
           anchors.left: fan.right
-          anchors.leftMargin: card.t.px(10)
+          anchors.leftMargin: card.t.px(12)
           anchors.right: airBox.left
           anchors.rightMargin: card.t.px(8)
           y: card.t.px(2)
           text: card.purifier ? card.purifier.name : ""
-          size: 12
+          size: 13
           font.weight: Font.DemiBold
         }
         JText {
@@ -566,7 +567,7 @@ GlassCard {
           text: !card.purifier ? "" : !card.purifier.online ? "Offline"
             : (purRow.on ? (purRow.mode ? purRow.mode.label : "On") : "Off")
               + (purRow.readings.filterLifeTime !== undefined ? "  ·  filter " + purRow.readings.filterLifeTime + "%" : "")
-          size: 9.5
+          size: 9
           color: card.t.textFaint
         }
         Column {
@@ -583,7 +584,7 @@ GlassCard {
           readonly property int level: isLevel ? purRow.air : (purRow.air <= 12 ? 1 : purRow.air <= 35 ? 2 : purRow.air <= 55 ? 3 : 4)
           readonly property color tone: level <= 1 ? card.t.green : level === 2 ? card.t.yellow : card.t.red
           JText { anchors.right: parent.right; t: card.t; text: airBox.isLevel ? airBox.levels[airBox.level] : String(purRow.air); size: 13; font.weight: Font.Bold; color: airBox.tone }
-          JText { anchors.right: parent.right; t: card.t; text: airBox.isLevel ? "air quality" : "PM2.5"; size: 8.5; color: card.t.textFaint }
+          JText { anchors.right: parent.right; t: card.t; text: airBox.isLevel ? "air quality" : "PM2.5"; size: 9; color: card.t.textFaint }
         }
         Toggle {
           id: purToggle
@@ -599,7 +600,7 @@ GlassCard {
       Flow {
         visible: !!card.purifier
         anchors.top: purRow.bottom
-        anchors.topMargin: card.t.px(10)
+        anchors.topMargin: card.t.px(12)
         width: parent.width
         spacing: card.t.px(6)
         Repeater {

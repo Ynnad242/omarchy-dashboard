@@ -59,7 +59,7 @@ Rectangle {
     anchors.centerIn: parent
     text: av.initials
     size: av.size * 0.38
-    font.weight: Font.Medium
+    font.weight: Font.DemiBold
     color: av.t.textDim
   }
 }

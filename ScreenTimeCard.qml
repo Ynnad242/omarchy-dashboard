@@ -67,7 +67,7 @@ GlassCard {
             anchors.verticalCenter: parent.top
             width: plot.axisW
             text: card.hours(card.maxMinutes * index / 4).replace(" 00m", "")
-            size: 9.5
+            size: 9
             color: card.t.textFaint
           }
           // Dashed guides; the baseline stays solid.
@@ -164,7 +164,7 @@ GlassCard {
               anchors.horizontalCenter: parent.horizontalCenter
               y: parent.height + card.t.px(6)
               text: col.modelData.hour !== undefined ? card.t.hourLabel(col.modelData.hour) : col.modelData.label
-              size: 10
+              size: 11
               color: col.isCurrent ? card.t.text : card.t.textFaint
               font.weight: col.isCurrent ? Font.DemiBold : Font.Normal
             }
@@ -184,7 +184,7 @@ GlassCard {
               scale: on ? 1 : 0.95
               Behavior on opacity { NumberAnimation { duration: Style.duration(140); easing.type: Easing.OutCubic } }
               Behavior on scale { NumberAnimation { duration: Style.duration(140); easing.type: Easing.OutCubic } }
-              JText { id: bubbleText; t: card.t; anchors.centerIn: parent; text: card.hours(col.modelData.minutes); size: 10.5; font.weight: Font.DemiBold }
+              JText { id: bubbleText; t: card.t; anchors.centerIn: parent; text: card.hours(col.modelData.minutes); size: 11; font.weight: Font.DemiBold }
             }
 
             HoverHandler {
@@ -198,14 +198,14 @@ GlassCard {
     // Top apps
     Item {
       anchors.left: plot.right
-      anchors.leftMargin: card.t.px(22)
+      anchors.leftMargin: card.t.px(24)
       anchors.right: parent.right
       anchors.top: parent.top
       anchors.bottom: parent.bottom
 
       Rectangle {
         anchors.left: parent.left
-        anchors.leftMargin: -card.t.px(11)
+        anchors.leftMargin: -card.t.px(12)
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         width: 1
@@ -221,7 +221,7 @@ GlassCard {
         elide: Text.ElideNone
         t: card.t
         text: "Tracking started today.\nApps show up here as you use them."
-        size: 10.5
+        size: 11
         color: card.t.textFaint
       }
       JText {
@@ -266,7 +266,7 @@ GlassCard {
               y: 0
               height: card.t.px(16)
               text: app.modelData.name
-              size: 11.5
+              size: 11
             }
             JText {
               id: appTime
@@ -275,7 +275,7 @@ GlassCard {
               y: 0
               height: card.t.px(16)
               text: card.hours(app.modelData.minutes)
-              size: 10.5
+              size: 11
               color: card.t.textDim
             }
             Rectangle {

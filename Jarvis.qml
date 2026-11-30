@@ -1008,6 +1008,33 @@ Item {
         onClicked: stage.forceActiveFocus()
       }
 
+      // The Jarvis mark, top left, level with the greeting. Click: Home.
+      Item {
+        id: logo
+        z: 20
+        width: theme.px(36); height: width
+        x: rail.x + (rail.width - width) / 2
+        y: theme.px(30)
+        opacity: root.live ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: Style.duration(260) } }
+        Accessible.role: Accessible.Button
+        Accessible.name: "Jarvis, go to Home"
+        Rectangle {
+          anchors.fill: parent
+          radius: width / 2
+          color: theme.alpha(theme.accent, logoArea.containsMouse ? 0.22 : 0.14)
+          border.width: theme.px(2)
+          border.color: theme.accent
+          Behavior on color { ColorAnimation { duration: Style.duration(120) } }
+        }
+        Rectangle {
+          anchors.centerIn: parent
+          width: parent.width * 0.36; height: width; radius: width / 2
+          color: theme.accent
+        }
+        MouseArea { id: logoArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.page = 0 }
+      }
+
       NavRail {
         id: rail
         t: theme
@@ -1027,7 +1054,7 @@ Item {
         width: parent.width - x - theme.px(36)
         height: parent.height - y - theme.px(26)
 
-        readonly property real gap: theme.px(18)
+        readonly property real gap: theme.px(16)
         readonly property real headerH: theme.px(96)
         readonly property real chatH: theme.px(58)
         // Every card's box on Home, from the saved layout.
@@ -1051,9 +1078,8 @@ Item {
             id: hello
             t: theme
             text: root.dash.greeting + ", " + root.userName
-            size: 24
+            size: 26
             font.weight: Font.DemiBold
-            font.letterSpacing: -0.4
           }
           JText {
             id: dateLine
@@ -1061,14 +1087,14 @@ Item {
             anchors.top: hello.bottom
             anchors.topMargin: theme.px(4)
             text: Qt.formatDate(root.now, "dddd, d MMMM") + "  ·  " + (root.page === 1 ? "your tasks" : root.page === 2 ? "markets" : root.page === 3 ? "settings" : "here's what's happening today")
-            size: 12
+            size: 13
             color: theme.textDim
           }
           Row {
             id: briefingRow
             anchors.top: dateLine.bottom
             anchors.topMargin: theme.px(12)
-            spacing: theme.px(10)
+            spacing: theme.px(12)
             opacity: challengeBanner.active ? 0 : 1
             visible: opacity > 0.01
             Behavior on opacity { NumberAnimation { duration: Style.duration(180); easing.type: Easing.OutCubic } }
@@ -1078,7 +1104,7 @@ Item {
               width: (weatherBlock.visible ? weatherBlock.x : pageArea.width * 0.75) - theme.px(150)
               color: theme.textDim
               text: root.briefingTyped + (doomCoach.meter >= 0.5 && !doomCoach.challenge ? "   ·   scroll meter " + Math.round(doomCoach.score / 60) + "/" + doomCoach.triggerMinutes + " min" : "")
-              size: 12.5
+              size: 13
             }
           }
 
@@ -1095,14 +1121,14 @@ Item {
             id: weatherBlock
             visible: !!root.weather
             anchors.right: clockCol.left
-            anchors.rightMargin: theme.px(28)
+            anchors.rightMargin: theme.px(32)
             anchors.top: parent.top
             width: theme.px(330)
             height: parent.height
 
             Rectangle {
               anchors.right: parent.right
-              anchors.rightMargin: -theme.px(14)
+              anchors.rightMargin: -theme.px(16)
               y: theme.px(6)
               width: 1
               height: theme.px(70)
@@ -1113,7 +1139,7 @@ Item {
               t: theme
               y: theme.px(2)
               text: root.weather ? root.weather.icon : ""
-              size: 24
+              size: 26
               color: theme.textDim
             }
             JText {
@@ -1124,8 +1150,7 @@ Item {
               anchors.verticalCenter: wIcon.verticalCenter
               text: root.weather ? root.weather.temp + "°" : ""
               size: 26
-              font.weight: Font.Medium
-              font.letterSpacing: -0.6
+              font.weight: Font.DemiBold
             }
             Column {
               anchors.left: wTemp.right
@@ -1143,7 +1168,7 @@ Item {
                 t: theme
                 width: parent.width
                 text: root.weather ? root.weather.place + "  ·  feels " + root.weather.feels + "°" + (root.weather.rain > 0 ? "  ·  " + root.weather.rain + "% rain" : "") : ""
-                size: 9.5
+                size: 9
                 color: theme.textFaint
               }
             }
@@ -1151,7 +1176,7 @@ Item {
               anchors.left: parent.left
               anchors.top: wIcon.bottom
               anchors.topMargin: theme.px(8)
-              spacing: theme.px(14)
+              spacing: theme.px(16)
               Repeater {
                 model: root.weather ? root.weather.hours.slice(0, 5) : []
                 Row {
@@ -1160,9 +1185,9 @@ Item {
                   spacing: theme.px(4)
                   opacity: root.live ? 1 : 0
                   Behavior on opacity { SequentialAnimation { PauseAnimation { duration: Style.duration(root.live ? 300 + index * 40 : 0) } NumberAnimation { duration: Style.duration(200) } } }
-                  JText { t: theme; text: modelData.hour !== undefined ? theme.hourLabel(modelData.hour) : modelData.label; size: 9.5; color: theme.textFaint }
-                  JText { t: theme; text: modelData.icon; size: 10; color: theme.textDim }
-                  JText { t: theme; text: modelData.temp + "°"; size: 10 }
+                  JText { t: theme; text: modelData.hour !== undefined ? theme.hourLabel(modelData.hour) : modelData.label; size: 9; color: theme.textFaint }
+                  JText { t: theme; text: modelData.icon; size: 11; color: theme.textDim }
+                  JText { t: theme; text: modelData.temp + "°"; size: 11 }
                 }
               }
             }
@@ -1176,9 +1201,8 @@ Item {
               anchors.right: parent.right
               t: theme
               text: Qt.formatTime(root.now, root.settings.clock24 === false ? "h:mm AP" : "hh:mm")
-              size: 30
-              font.weight: Font.Medium
-              font.letterSpacing: -0.6
+              size: 32
+              font.weight: Font.DemiBold
             }
             Row {
               anchors.right: parent.right

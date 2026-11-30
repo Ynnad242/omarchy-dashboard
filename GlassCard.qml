@@ -24,7 +24,7 @@ Item {
   property string action: ""
   property bool hoverable: true
   property bool sample: false
-  property real pad: t.px(18)
+  property real pad: t.px(16)
   property real progress: 0
   property real rise: t.px(8)
   readonly property bool hovered: hover.hovered
@@ -133,7 +133,7 @@ Item {
     Item {
       visible: card.t.y2k
       anchors.fill: parent
-      anchors.margins: card.t.px(1.5)
+      anchors.margins: card.t.px(2)
       Rectangle { width: parent.width; height: 1; color: Qt.rgba(1, 1, 1, 0.55) }
       Rectangle { width: 1; height: parent.height; color: Qt.rgba(1, 1, 1, 0.35) }
       Rectangle { y: parent.height - 1; width: parent.width; height: 1; color: Qt.rgba(0, 0, 0.12, 0.7) }
@@ -165,9 +165,9 @@ Item {
         }
         Row {
           anchors.right: parent.right
-          anchors.rightMargin: card.t.px(5)
+          anchors.rightMargin: card.t.px(4)
           anchors.verticalCenter: parent.verticalCenter
-          spacing: card.t.px(3)
+          spacing: card.t.px(4)
           Repeater {
             model: ["_", "\u25a1", "\u00d7"]
             Rectangle {
@@ -233,9 +233,9 @@ Item {
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
       text: card.t.swiss || card.t.y2k || card.t.discord ? card.title.toUpperCase() : card.title
-      size: card.t.swiss ? 11.5 : card.t.y2k || card.t.discord ? 11 : 12.5
+      size: card.t.swiss ? 11 : card.t.y2k || card.t.discord ? 11 : 13
       mono: card.t.y2k
-      font.weight: card.t.swiss || card.t.y2k || card.t.discord ? Font.Bold : Font.Medium
+      font.weight: card.t.swiss || card.t.y2k || card.t.discord ? Font.Bold : Font.DemiBold
       font.letterSpacing: card.t.swiss ? 1.2 : card.t.y2k ? 1.5 : card.t.discord ? 0.6 : 0
       font.italic: card.t.wabi
       color: card.t.y2k ? "white" : card.t.swiss ? card.t.text : card.t.textDim
@@ -247,14 +247,14 @@ Item {
       anchors.verticalCenter: parent.verticalCenter
       t: card.t
       text: "Sample data"
-      size: 10.5
+      size: 11
       color: card.t.textFaint
     }
 
     Row {
       id: extra
       anchors.right: actionLabel.visible ? actionLabel.left : parent.right
-      anchors.rightMargin: actionLabel.visible ? card.t.px(14) : 0
+      anchors.rightMargin: actionLabel.visible ? card.t.px(16) : 0
       anchors.verticalCenter: parent.verticalCenter
       spacing: card.t.px(8)
     }
@@ -266,7 +266,7 @@ Item {
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
       text: card.action
-      size: 11.5
+      size: 11
       color: actionArea.containsMouse ? card.t.text : card.t.textFaint
       Behavior on color { ColorAnimation { duration: Style.duration(120) } }
       MouseArea {

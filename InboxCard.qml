@@ -22,7 +22,7 @@ GlassCard {
       width: replyCount.implicitWidth + card.t.px(14)
       radius: height / 2
       color: "transparent"
-      JText { id: replyCount; t: card.t; anchors.centerIn: parent; text: parent.n + " need a reply"; size: 9.5; color: card.t.yellow }
+      JText { id: replyCount; t: card.t; anchors.centerIn: parent; text: parent.n + " need a reply"; size: 9; color: card.t.yellow }
     }
   ]
 
@@ -78,12 +78,12 @@ GlassCard {
             id: from
             t: card.t
             anchors.left: av.right
-            anchors.leftMargin: card.t.px(10)
+            anchors.leftMargin: card.t.px(12)
             anchors.right: when.left
             anchors.rightMargin: card.t.px(8)
             y: card.t.px(8)
             text: row.modelData.from
-            size: 11.5
+            size: 11
             font.weight: row.modelData.unread ? Font.Bold : Font.DemiBold
           }
           JText {
@@ -93,7 +93,7 @@ GlassCard {
             anchors.rightMargin: card.t.px(8)
             anchors.verticalCenter: from.verticalCenter
             text: row.modelData.time
-            size: 9.5
+            size: 9
             color: card.t.textFaint
           }
           JText {
@@ -116,7 +116,7 @@ GlassCard {
             anchors.top: subject.bottom
             anchors.topMargin: card.t.px(1)
             text: row.modelData.snippet
-            size: 10
+            size: 11
             color: card.t.textFaint
           }
           Rectangle {

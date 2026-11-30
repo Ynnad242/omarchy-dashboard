@@ -86,7 +86,7 @@ Item {
         anchors.verticalCenter: parent.top
         visible: chart.points.length > 1
         text: chart.money(parent.v)
-        size: 9.5
+        size: 9
         color: chart.t.textFaint
       }
     }
@@ -102,7 +102,7 @@ Item {
       x: Math.max(0, Math.min(chart.width - chart.padR - width, chart.xAt(i) - width / 2))
       y: chart.height - chart.padB + chart.t.px(8)
       text: chart.points.length > i ? chart.timeLabel(chart.points[i][0], false) : ""
-      size: 9.5
+      size: 9
       color: chart.t.textFaint
     }
   }
@@ -200,7 +200,7 @@ Item {
         t: chart.t
         anchors.centerIn: parent
         text: chart.hoverIndex >= 0 && chart.hoverIndex < chart.points.length ? chart.timeLabel(chart.points[chart.hoverIndex][0], true) : ""
-        size: 9.5
+        size: 9
         font.weight: Font.DemiBold
         color: chart.t.base
       }
@@ -222,14 +222,14 @@ Item {
         JText {
           t: chart.t
           text: chart.hoverIndex >= 0 && chart.hoverIndex < chart.points.length ? chart.money(chart.points[chart.hoverIndex][1]) : ""
-          size: 12.5
+          size: 13
           font.weight: Font.Bold
         }
         JText {
           t: chart.t
           readonly property real d: chart.hoverIndex >= 0 && chart.hoverIndex < chart.points.length && chart.base > 0 ? (chart.points[chart.hoverIndex][1] - chart.base) / chart.base * 100 : 0
           text: (d >= 0 ? "▲ +" : "▼ ") + d.toFixed(2) + "%" + (chart.base > 0 ? "  vs start" : "")
-          size: 9.5
+          size: 9
           color: d >= 0 ? chart.t.green : chart.t.red
         }
       }

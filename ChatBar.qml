@@ -279,7 +279,7 @@ Item {
     anchors.left: field.left
     anchors.right: field.right
     anchors.bottom: field.top
-    anchors.bottomMargin: bar.t.px(10)
+    anchors.bottomMargin: bar.t.px(12)
     readonly property real wanted: bar.hasAnswer ? Math.min(answerCol.implicitHeight + bar.t.px(28), bar.t.px(300)) : 0
     height: wanted
     Behavior on height { NumberAnimation { duration: Style.duration(240); easing.type: Easing.Bezier; easing.bezierCurve: Style.easeOut } }
@@ -303,7 +303,7 @@ Item {
         width: parent.width
         visible: bar.question.length > 0
         text: "You  ·  " + bar.question + (bar.source === "claude" ? "      Claude" : bar.source === "codex" ? "      Codex" : "")
-        size: 10.5
+        size: 11
         color: bar.t.textFaint
       }
       JText {
@@ -311,7 +311,7 @@ Item {
         width: parent.width
         visible: bar.thinking
         text: "Thinking…"
-        size: 12.5
+        size: 13
         color: bar.t.accent
         SequentialAnimation on opacity {
           running: bar.thinking
@@ -327,7 +327,7 @@ Item {
         text: bar.typed
         wrapMode: Text.Wrap
         elide: Text.ElideNone
-        size: 12.5
+        size: 13
         lineHeight: 1.25
       }
     }
@@ -349,7 +349,7 @@ Item {
     anchors.left: field.left
     anchors.leftMargin: bar.t.px(64)
     anchors.bottom: field.top
-    anchors.bottomMargin: bar.t.px(10)
+    anchors.bottomMargin: bar.t.px(12)
     spacing: bar.t.px(8)
     readonly property bool on: input.activeFocus && !input.text.length && !bar.hasAnswer
     opacity: on ? 1 : 0
@@ -367,7 +367,7 @@ Item {
         border.width: 1
         border.color: sh.hovered ? bar.t.borderStrong : bar.t.border
         Behavior on color { ColorAnimation { duration: Style.duration(120) } }
-        JText { id: sText; t: bar.t; anchors.centerIn: parent; text: parent.modelData; size: 10.5; color: bar.t.textDim }
+        JText { id: sText; t: bar.t; anchors.centerIn: parent; text: parent.modelData; size: 11; color: bar.t.textDim }
         HoverHandler { id: sh; cursorShape: Qt.PointingHandCursor }
         TapHandler { onTapped: bar.ask(parent.modelData) }
       }
@@ -422,13 +422,13 @@ Item {
     TextInput {
       id: input
       anchors.left: orb.right
-      anchors.leftMargin: bar.t.px(14)
+      anchors.leftMargin: bar.t.px(16)
       anchors.right: mic.left
       anchors.rightMargin: bar.t.px(12)
       anchors.verticalCenter: parent.verticalCenter
       color: bar.t.text
       font.family: bar.t.font
-      font.pixelSize: bar.t.px(13.5)
+      font.pixelSize: bar.t.px(13)
       selectionColor: bar.t.alpha(bar.t.accent, 0.4)
       clip: true
       maximumLength: 2000
@@ -449,7 +449,7 @@ Item {
         text: bar.voiceState === "listening" ? "Listening…  " + bar.voiceSecs + "s   (click the mic or press V when you're done)"
             : bar.voiceState === "transcribing" ? "Turning that into text…"
             : bar.t.discord ? "Message @Jarvis" : "Ask Jarvis anything…"
-        size: 13.5
+        size: 13
         color: bar.voiceState ? bar.t.text : bar.t.textFaint
       }
     }
@@ -458,7 +458,7 @@ Item {
     Rectangle {
       id: mic
       anchors.right: hints.left
-      anchors.rightMargin: bar.t.px(14)
+      anchors.rightMargin: bar.t.px(16)
       anchors.verticalCenter: parent.verticalCenter
       width: bar.t.px(32); height: width; radius: width / 2
       readonly property bool live: bar.voiceState === "listening"
@@ -478,7 +478,7 @@ Item {
         anchors.centerIn: parent
         // mdi microphone / stop / dots
         text: String.fromCodePoint(mic.live ? 0xF04DB : bar.voiceState === "transcribing" ? 0xF01D8 : 0xF036C)
-        size: 14
+        size: 15
         color: mic.live ? "white" : bar.voiceReady ? bar.t.textDim : bar.t.textFaint
       }
       HoverHandler { id: micHover; cursorShape: Qt.PointingHandCursor }
@@ -490,14 +490,14 @@ Item {
     Row {
       id: hints
       anchors.right: parent.right
-      anchors.rightMargin: bar.t.px(18)
+      anchors.rightMargin: bar.t.px(16)
       anchors.verticalCenter: parent.verticalCenter
       spacing: bar.t.px(8)
       Repeater {
         model: input.activeFocus ? [["Enter", "ask"], ["Esc", "back"]] : [["/", "type"], ["V", "talk"]]
         Row {
           required property var modelData
-          spacing: bar.t.px(5)
+          spacing: bar.t.px(4)
           Rectangle {
             height: bar.t.px(20)
             width: Math.max(height, k.implicitWidth + bar.t.px(10))
@@ -505,13 +505,13 @@ Item {
             color: bar.t.inkA(0.06)
             border.width: 1
             border.color: bar.t.inkA(0.1)
-            JText { id: k; t: bar.t; anchors.centerIn: parent; text: parent.parent.modelData[0]; size: 9.5; color: bar.t.textDim }
+            JText { id: k; t: bar.t; anchors.centerIn: parent; text: parent.parent.modelData[0]; size: 9; color: bar.t.textDim }
           }
-          JText { t: bar.t; height: bar.t.px(20); text: parent.modelData[1]; size: 10; color: bar.t.textFaint }
+          JText { t: bar.t; height: bar.t.px(20); text: parent.modelData[1]; size: 11; color: bar.t.textFaint }
         }
       }
       Rectangle { width: 1; height: bar.t.px(20); color: bar.t.inkA(0.08) }
-      JText { t: bar.t; height: bar.t.px(20); text: String.fromCodePoint(0xF0674) + (!bar.demo && bar.provider !== "off" ? " " + bar.providerName : " Local"); size: 10.5; color: bar.t.accent }
+      JText { t: bar.t; height: bar.t.px(20); text: String.fromCodePoint(0xF0674) + (!bar.demo && bar.provider !== "off" ? " " + bar.providerName : " Local"); size: 11; color: bar.t.accent }
     }
 
     TapHandler { onTapped: input.forceActiveFocus() }

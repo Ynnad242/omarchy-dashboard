@@ -61,7 +61,7 @@ Item {
           t: seg.t
           anchors.centerIn: parent
           text: parent.modelData.label
-          size: 10.5
+          size: 11
           color: parent.index === seg.currentIndex ? seg.t.text : seg.t.textFaint
           font.weight: parent.index === seg.currentIndex ? Font.DemiBold : Font.Normal
           Behavior on color { ColorAnimation { duration: Style.duration(160) } }
