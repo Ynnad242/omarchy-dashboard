@@ -41,6 +41,12 @@ Item {
   property var turns: []              // [{ q, a }], the last few, sent along for follow-ups
 
   signal escaped()
+  // "Hey Kyro": the listener's state, shown in the bar, and the finished
+  // answer to a spoken question, so it can be read out.
+  property string wakeState: ""        // "" | "listening" | "thinking"
+  property bool wakeOn: false          // listening for the wake word
+  property bool spoken: false          // the current question was said out loud
+  signal finished(string text, bool spoken)
   onThinkingChanged: if (spin.running) spin.restart()
 
   function focusInput() { input.forceActiveFocus() }
@@ -51,9 +57,10 @@ Item {
     thinking = false; question = ""; answer = ""; typed = ""; input.text = ""
     turns = []
   }
-  function ask(q) {
+  function ask(q, viaVoice) {
     q = String(q || "").trim()
     if (!q.length) return
+    spoken = viaVoice === true
     if (question && answer && !thinking) remember(question, answer)
     question = q
     input.text = ""
@@ -62,6 +69,13 @@ Item {
     thinking = true
     if (bar.demo || bar.provider === "off") { source = "local"; thinkTimer.restart() }
     else { source = bar.provider; startClaude(q) }
+  }
+  // Show a request Kyro handled itself (a voice command) like any answer.
+  function note(q, a) {
+    if (question && answer && !thinking) remember(question, answer)
+    stopClaude(); thinkTimer.stop()
+    question = q; answer = a; typed = ""; thinking = false; spoken = false
+    typeTimer.restart()
   }
   function remember(q, a) {
     var list = turns.concat([{ q: q, a: a.slice(0, 1500) }])
@@ -82,7 +96,7 @@ Item {
       for (var i = 0; i < turns.length; i++) s += "User: " + turns[i].q + "\nKyro: " + turns[i].a + "\n"
       s += "\n"
     }
-    return s + "Question: " + q
+    return s + (bar.spoken ? "(Asked out loud; the answer is read aloud, so reply in one or two short spoken sentences, no lists or symbols.)\n" : "") + "Question: " + q
   }
   function startClaude(q) {
     if (claude.running) { pendingQ = q; stopping = true; claude.running = false; return }
@@ -149,6 +163,7 @@ Item {
     onExited: function(code) {
       if (bar.pendingQ) { var q = bar.pendingQ; bar.pendingQ = ""; bar.startClaude(q); return }
       if (bar.stopping) { bar.stopping = false; return }
+      if (!bar.thinking && bar.answer) bar.finished(bar.plain(bar.answer), bar.spoken)
       if (bar.thinking || !bar.answer) {
         var err = String(claudeErr.text || "").trim().split("\n").pop()
         bar.failed(code === 127 || /not found|No such file/.test(err)
@@ -241,6 +256,7 @@ Item {
       bar.answer = bar.replyFor(bar.question)
       bar.thinking = false
       typeTimer.restart()
+      bar.finished(bar.answer, bar.spoken)
     }
   }
   Timer {
@@ -416,9 +432,11 @@ Item {
         visible: !input.text.length
         text: bar.voiceState === "listening" ? "Listening…  " + bar.voiceSecs + "s   (click the mic or press V when you're done)"
             : bar.voiceState === "transcribing" ? "Turning that into text…"
-            : bar.t.discord ? "Message @Kyro" : "Ask Kyro anything…"
+            : bar.wakeState === "listening" ? "Listening…"
+            : bar.wakeState === "thinking" ? "Turning that into text…"
+            : bar.t.discord ? "Message @Kyro" : bar.wakeOn ? "Ask Kyro anything, or say \u201cHey Kyro\u201d" : "Ask Kyro anything…"
         size: 13
-        color: bar.voiceState ? bar.t.text : bar.t.textFaint
+        color: bar.voiceState || bar.wakeState ? bar.t.text : bar.t.textFaint
       }
     }
 
@@ -429,7 +447,7 @@ Item {
       anchors.rightMargin: bar.t.px(16)
       anchors.verticalCenter: parent.verticalCenter
       width: bar.t.px(32); height: width; radius: width / 2
-      readonly property bool live: bar.voiceState === "listening"
+      readonly property bool live: bar.voiceState === "listening" || bar.wakeState === "listening"
       color: live ? bar.t.red : micHover.hovered ? bar.t.inkA(0.10) : bar.t.inkA(0.05)
       border.width: 1
       border.color: live ? bar.t.red : bar.t.inkA(0.12)
@@ -445,9 +463,17 @@ Item {
         t: bar.t
         anchors.centerIn: parent
         // mdi microphone / stop / dots
-        text: String.fromCodePoint(mic.live ? 0xF04DB : bar.voiceState === "transcribing" ? 0xF01D8 : 0xF036C)
+        text: String.fromCodePoint(mic.live ? (bar.wakeState ? 0xF036C : 0xF04DB) : bar.voiceState === "transcribing" || bar.wakeState === "thinking" ? 0xF01D8 : 0xF036C)
         size: 15
         color: mic.live ? "white" : bar.voiceReady ? bar.t.textDim : bar.t.textFaint
+      }
+      // A small dot while Kyro listens for its name.
+      Rectangle {
+        visible: bar.wakeOn && !mic.live
+        anchors.right: parent.right; anchors.top: parent.top
+        width: bar.t.px(8); height: width; radius: width / 2
+        color: bar.t.green
+        border.width: 1.5; border.color: bar.t.raised
       }
       HoverHandler { id: micHover; cursorShape: Qt.PointingHandCursor }
       TapHandler { onTapped: bar.toggleVoice() }

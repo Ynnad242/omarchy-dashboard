@@ -351,7 +351,7 @@ Item {
   }
   Process { id: goveeClearProc; command: ["python3", "-I", root.script("govee.py"), "clearkey"]; onExited: { root.goveeKey = { busy: false, ok: false, error: "" }; root.restartGovee() } }
   function clearGoveeKey() { goveeClearProc.running = true }
-  function restartGovee() { if (govee.running) { govee.running = false; Qt.callLater(function() { govee.running = root.onScreen && root.shows("home") }) } }
+  function restartGovee() { if (govee.running) { govee.running = false; Qt.callLater(function() { govee.running = (root.onScreen && root.shows("home")) || root.voiceHomeOn }) } }
 
   // Let the lamps' replies through the firewall: one ufw rule for the local
   // network, after the usual Omarchy password prompt.
@@ -469,14 +469,62 @@ Item {
     }
   }
 
+  // ---- "Hey Kyro" (Voice.qml, voice.py) --------------------------------------------
+  Voice {
+    id: voice
+    app: root
+    chat: chat
+    wanted: root.settings.wakeWord === true
+    talkBack: root.settings.voiceReply !== false
+    demo: root.demo
+  }
+
   // ---- Govee lamps + air purifier (govee.py) -----------------------------------
   property var home: ({ lights: [], purifiers: [], cloud: "off", error: "" })
   function homeSend(c) { if (govee.running) govee.write(JSON.stringify(c) + "\n") }
+  // Voice commands reach the lamps even when Home isn't on screen: the bridge
+  // starts for a minute, and the command goes out once the lamps are found.
+  readonly property var voiceObj: voice
+  property bool voiceHomeOn: false
+  property var homeQueue: []
+  function voiceHome(c, said) {
+    root.homeQueue = root.homeQueue.concat([{ c: c, said: said }])
+    root.voiceHomeOn = true
+    voiceHomeOff.restart()
+    homeGiveUp.restart()
+    root.flushHome()
+  }
+  function flushHome() {
+    if (!govee.running || !root.homeQueue.length) return
+    var left = []
+    for (var i = 0; i < root.homeQueue.length; i++) {
+      var q = root.homeQueue[i], c = q.c
+      if (c.cmd === "lights" && (root.home.lights || []).length) root.homeSend(c)
+      else if (c.cmd === "purifier" && (root.home.purifiers || []).length) { c.device = root.home.purifiers[0].device; root.homeSend(c) }
+      else { left.push(q); continue }
+      voice.say(q.said)
+    }
+    root.homeQueue = left
+    if (!left.length) homeGiveUp.stop()
+  }
+  Timer {
+    id: homeGiveUp
+    interval: 10000
+    onTriggered: {
+      if (!root.homeQueue.length) return
+      var p = root.homeQueue.some(function(q) { return q.c.cmd === "purifier" })
+      root.homeQueue = []
+      var msg = p ? "I couldn't reach the air purifier." : "I couldn't reach the lamps. Try the refresh button on the Home card."
+      chat.note(chat.question, msg)
+      voice.say(msg)
+    }
+  }
+  Timer { id: voiceHomeOff; interval: 60000; onTriggered: root.voiceHomeOn = false }
   Process {
     id: govee
     command: ["setpriv", "--pdeathsig", "TERM", "python3", "-I",
       Qt.resolvedUrl("govee.py").toString().replace(/^(file|qs):\/\//, ""), "serve"]
-    running: root.onScreen && root.shows("home")
+    running: (root.onScreen && root.shows("home")) || root.voiceHomeOn
     stdinEnabled: true
     // Settings can switch the purifier's cloud connection off.
     environment: ({ JARVIS_GOVEE_CLOUD: root.settings.goveeCloud === false ? "0" : "1" })
@@ -484,7 +532,7 @@ Item {
       onRead: function(line) {
         try {
           var s = JSON.parse(line)
-          if (s && s.type === "state") root.home = s
+          if (s && s.type === "state") { root.home = s; root.flushHome() }
         } catch (e) {}
       }
     }
@@ -683,16 +731,24 @@ Item {
   property var cpuPrev: null
   Process {
     id: sysProc
-    command: ["sh", "-c", "head -1 /proc/stat; grep -E '^(MemTotal|MemAvailable):' /proc/meminfo; df -P / | tail -1"]
+    command: ["sh", "-c", "head -1 /proc/stat; grep -E '^(MemTotal|MemAvailable):' /proc/meminfo; df -P / | tail -1; " +
+              "for h in /sys/class/hwmon/hwmon*; do case $(cat $h/name 2>/dev/null) in k10temp|coretemp|zenpower) echo TEMP cpu $(cat $h/temp1_input 2>/dev/null);; amdgpu|nouveau) echo TEMP gpu $(cat $h/temp1_input 2>/dev/null);; esac; done"]
     property var lines: []
     stdout: SplitParser { onRead: function(l) { sysProc.lines.push(l) } }
-    onRunningChanged: if (!running && lines.length) { root.readSys(lines); lines = [] }
+    onRunningChanged: if (!running) {
+      if (lines.length) { root.readSys(lines); lines = [] }
+      var f = root.afterStats; root.afterStats = null
+      if (f) f()
+    }
   }
   function readSys(lines) {
-    var cpu = root.sys.cpu, ram = root.sys.ram, disk = root.sys.disk, total = 0, avail = 0
+    var cpu = root.sys.cpu, ram = root.sys.ram, disk = root.sys.disk, total = 0, avail = 0, temps = {}
     for (var i = 0; i < lines.length; i++) {
       var l = lines[i]
-      if (l.indexOf("cpu ") === 0) {
+      if (l.indexOf("TEMP ") === 0) {
+        var tp = l.split(" ")
+        if (tp[2] && !temps[tp[1]]) temps[tp[1]] = Math.round(parseInt(tp[2]) / 1000)
+      } else if (l.indexOf("cpu ") === 0) {
         var n = l.trim().split(/\s+/).slice(1).map(Number)
         var idle = n[3] + (n[4] || 0), all = n.reduce(function(a, b) { return a + b }, 0)
         if (root.cpuPrev) {
@@ -708,9 +764,16 @@ Item {
       }
     }
     if (total > 0) ram = Math.round(100 * (1 - avail / total))
-    root.sys = { cpu: cpu, ram: ram, disk: disk }
+    root.sys = { cpu: cpu, ram: ram, disk: disk, cpuTemp: temps.cpu || 0, gpuTemp: temps.gpu || 0 }
   }
   Timer { interval: 3000; repeat: true; triggeredOnStart: true; running: root.onScreen; onTriggered: if (!sysProc.running) sysProc.running = true }
+  // Fresh numbers before a spoken question (the timer only runs on screen).
+  property var afterStats: null
+  function freshStats(then) {
+    if (root.onScreen) { then(); return }
+    root.afterStats = then
+    if (!sysProc.running) sysProc.running = true
+  }
 
   // ---- Discord ------------------------------------------------------------------
   // Pings and DMs: Discord's desktop notifications, read from Omarchy's
@@ -875,6 +938,16 @@ Item {
     var q = root.watchlist.map(function(s) { var x = root.quotes[s]; return x && x.price != null ? s + " " + Number(x.price).toFixed(2) + " (" + (x.pct >= 0 ? "+" : "") + Number(x.pct || 0).toFixed(2) + "% today)" : null })
       .filter(function(x) { return x })
     if (q.length) L.push("Watchlist: " + q.join(", ") + ".")
+    if (!root.demo) {
+      var pc = "This PC: CPU " + root.sys.cpu + "%, RAM " + root.sys.ram + "%, disk " + root.sys.disk + "% full"
+      if (root.sys.cpuTemp) pc += ", CPU " + root.sys.cpuTemp + "\u00b0C"
+      if (root.sys.gpuTemp) pc += ", GPU " + root.sys.gpuTemp + "\u00b0C"
+      L.push(pc + ".")
+      var lamps = root.home.lights || []
+      if (lamps.length) L.push("Lamps: " + lamps.map(function(x) { return (x.name || "lamp") + (x.on ? " on" : " off") }).join(", ") + ".")
+      var pl = voice.player
+      if (pl && pl.trackTitle) L.push("Music: " + (pl.isPlaying ? "playing " : "paused on ") + pl.trackTitle + (pl.trackArtist ? " by " + pl.trackArtist : "") + ".")
+    }
     if (doomCoach.challenge) L.push("Exercise coach: waiting on " + doomCoach.challenge.reps + " " + doomCoach.challenge.name + ".")
     L.push("Not connected: email, calendar.")
     return L.join("\n")
@@ -1424,6 +1497,9 @@ Item {
           shown: root.live
           order: 12
           replyFor: function(q) { return root.demoReply(q) }
+          wakeState: voice.state
+          wakeOn: voice.on
+          onFinished: function(text, spoken) { if (spoken) voice.say(text) }
           contextFor: function() { return root.claudeContext() }
           provider: root.aiProvider
           demo: root.demo

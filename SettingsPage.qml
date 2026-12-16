@@ -239,6 +239,45 @@ Item {
         hint: "When Kyro starts, or when you're away from workspace 1"
         JToggle { t: page.t; on: page.settings.autoUpdate !== false; Accessible.name: "Update automatically"; onFlipped: function(v) { page.setSetting("autoUpdate", v) } }
       }
+      GroupHead { text: "Voice" }
+      Row2 {
+        id: wakeRow
+        readonly property var vo: page.app ? page.app.voiceObj : null
+        readonly property var su: vo ? vo.setup : ({})
+        label: "Hey Kyro"
+        hint: !vo ? "" : page.app.demo ? "Say \u201cHey Kyro\u201d, then what you want"
+            : su.busy ? (su.step || "Setting up") + "… " + su.pct + "%"
+            : su.error ? su.error
+            : !vo.voxtype ? "Needs Omarchy's dictation tool to understand you"
+            : !vo.installed ? "Talk to Kyro hands-free. One-time download (about 370 MB); everything stays on this computer"
+            : !page.settings.wakeWord ? "Off. The mic isn't used"
+            : vo.error && !vo.ready ? vo.error + ". Trying again…"
+            : vo.ready ? "Listening for \u201cHey Kyro\u201d (on this computer only)"
+            : "Starting…"
+        Row {
+        SButton {
+          visible: !!wakeRow.vo && (!wakeRow.vo.installed || !wakeRow.vo.voxtype)
+          t: page.t
+          kind: "primary"
+          busy: !!wakeRow.su.busy
+          busyLabel: "Setting up…"
+          label: wakeRow.vo && !wakeRow.vo.voxtype ? "Install dictation" : "Set up"
+          enabled: !!wakeRow.vo && !page.app.demo && !wakeRow.su.busy
+          onClicked: wakeRow.vo.voxtype ? wakeRow.vo.install() : wakeRow.vo.installVoxtype()
+        }
+        JToggle {
+          visible: !!wakeRow.vo && wakeRow.vo.installed && wakeRow.vo.voxtype
+          t: page.t; on: page.settings.wakeWord === true; Accessible.name: "Listen for Hey Kyro"
+          onFlipped: function(v) { page.setSetting("wakeWord", v) }
+        }
+        }
+      }
+      Row2 {
+        visible: !!wakeRow.vo && wakeRow.vo.installed
+        label: "Answer out loud"
+        hint: "Kyro reads its answers when you ask by voice"
+        JToggle { t: page.t; on: page.settings.voiceReply !== false; Accessible.name: "Answer out loud"; onFlipped: function(v) { page.setSetting("voiceReply", v) } }
+      }
       GroupHead { text: "Exercise coach" }
       Row2 {
         label: "Nudge me to move"
@@ -287,7 +326,7 @@ Item {
           width: parent.width
           wrapMode: Text.Wrap
           elide: Text.ElideNone
-          text: "Everything Kyro records stays on this computer, in ~/.local/state/jarvis and ~/.config/jarvis. These online services are only asked for data while workspace 1 is on screen, and the AI assistant only when you ask it something:"
+          text: "Everything Kyro records stays on this computer, in ~/.local/state/jarvis and ~/.config/jarvis. These online services are only asked for data while workspace 1 is on screen, and the AI assistant only when you ask it something. With Hey Kyro on, the mic listens for its name on this computer and audio is never saved or sent:"
           size: 11
           color: page.t.textDim
           lineHeight: 1.2

@@ -48,6 +48,13 @@ Cards for things you haven't set up yet say what's missing and where to go.
 
 **Settings → General**
 - Your name, 12- or 24-hour clock, the exercise coach.
+- **Hey Kyro**: Settings → General → Voice → Set up. A one-time download
+  (about 370 MB, into `~/.local/share/jarvis/voice`), then say "Hey Kyro" and
+  what you want: "turn the lamps off", "lamps to 40 percent", "pause the
+  music", "what's my CPU temperature?". Lamps, purifier and music are handled
+  right away; anything else goes to your assistant, and the answer is read
+  out. The mic only listens for the name, on this computer, and nothing is
+  saved or sent.
 - **Shortcut**: one click adds Super+Shift+J to jump to Kyro from anywhere
   (only if that key is free on your computer).
 - **Online services**: a switch for each one Kyro talks to (see Privacy).
@@ -174,6 +181,11 @@ only when you ask it something; each can be switched off in Settings)
 **Delete your data**: Settings → General → hold "Erase" removes screen
 time, coach history and caches. To remove everything, delete
 `~/.local/state/jarvis` and `~/.config/jarvis`.
+
+Voice ("Hey Kyro", off until you switch it on): the mic is read on this
+computer only, by a speech model that listens for the name. What you say
+after it is written to a temporary file in memory, turned into text by
+Voxtype and deleted. Kyro's spoken answers are made on this computer too.
 
 ## Security
 
