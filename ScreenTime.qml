@@ -21,7 +21,7 @@ Item {
     "chromium": "Chromium", "google-chrome": "Chrome", "firefox": "Firefox", "brave-browser": "Brave", "zen": "Zen",
     "com.mitchellh.ghostty": "Ghostty", "alacritty": "Alacritty", "kitty": "Kitty", "foot": "Foot",
     "discord": "Discord", "com.anthropic.claude": "Claude", "code": "VS Code", "cursor": "Cursor",
-    "steam": "Steam", "obsidian": "Obsidian", "spotify": "Spotify", "org.quickshell": "Jarvis",
+    "steam": "Steam", "obsidian": "Obsidian", "spotify": "Spotify", "org.quickshell": "Kyro",
     "nautilus": "Files", "org.gnome.nautilus": "Files", "hubless": "Hubless", "sober": "Roblox",
     "org.vinegarhq.sober": "Roblox", "mpv": "mpv", "vlc": "VLC", "obs": "OBS"
   })

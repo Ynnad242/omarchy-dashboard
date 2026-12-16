@@ -115,7 +115,7 @@ Item {
         if (!reminded && sinceReminder >= remindMinutes * 60) {
           reminded = true
           notify("Still owe you: " + challenge.reps + " " + challenge.unit,
-                 "Another " + remindMinutes + " min on " + c.site + ". Knock them out, then mark it done in Jarvis.")
+                 "Another " + remindMinutes + " min on " + c.site + ". Knock them out, then mark it done in Kyro.")
         }
       } else {
         score += dt
@@ -152,7 +152,7 @@ Item {
     sinceReminder = 0
     reminded = false
     notify("Time to move: " + e.reps + " " + e.unit,
-           e.minutes + " min on " + e.site + ". Quick set, then mark it done in Jarvis.")
+           e.minutes + " min on " + e.site + ". Quick set, then mark it done in Kyro.")
     saveNow()
   }
 
@@ -209,7 +209,7 @@ Item {
     notifier.lastId = ""
   }
   function notify(title, body) {
-    var cmd = ["notify-send", "-p", "-a", "Jarvis", "-u", "normal", "-A", "open=Open Jarvis", title, body]
+    var cmd = ["notify-send", "-p", "-a", "Kyro", "-u", "normal", "-A", "open=Open Kyro", title, body]
     if (notifier.running) notifier.queue.push(cmd)
     else { notifier.command = cmd; notifier.running = true }
   }

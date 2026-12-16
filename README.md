@@ -1,4 +1,4 @@
-# Jarvis
+# Kyro
 
 **[Install](#install)** · [Set it up](#set-it-up) · [Keys](#use) · [Privacy](#privacy)
 
@@ -8,7 +8,7 @@ purifier, Discord, what's playing in Spotify, an exercise coach that nudges you 
 bar along the bottom for asking Claude or Codex, by typing or by voice. It runs
 inside the Omarchy shell as the `ynnad.jarvis` plugin.
 
-![Jarvis home screen](docs/home-flat.png)
+![Kyro home screen](docs/home-flat.png)
 
 | Tasks | Stocks | Settings |
 |---|---|---|
@@ -21,14 +21,14 @@ theme changes) and **Discord** (Discord's dark theme, embeds and all).
 
 ![All nine styles](docs/styles.jpg)
 
-![Jarvis in the Y2K style](docs/home-y2k.png)
+![Kyro in the Y2K style](docs/home-y2k.png)
 
 Screenshots use made-up demo data. **Not finished yet**, and labeled as such
 on screen: the calendar (only tasks show on Today).
 
 ## Install
 
-You need [Omarchy](https://omarchy.org); everything else Jarvis uses comes with
+You need [Omarchy](https://omarchy.org); everything else Kyro uses comes with
 it. Open a terminal (Super+Enter) and run:
 
 ```bash
@@ -36,10 +36,10 @@ omarchy plugin add https://github.com/Ynnad242/omarchy-dashboard --enable
 ```
 
 Omarchy asks you to confirm, since this is code from outside Omarchy; answer
-yes. Jarvis opens and moves itself to workspace 1, where it stays. Press
+yes. Kyro opens and moves itself to workspace 1, where it stays. Press
 **Super+1** to get to it.
 
-That's the only command. Everything else is in Jarvis's Settings (press **4**).
+That's the only command. Everything else is in Kyro's Settings (press **4**).
 
 ## Set it up
 
@@ -48,20 +48,20 @@ Cards for things you haven't set up yet say what's missing and where to go.
 
 **Settings → General**
 - Your name, 12- or 24-hour clock, the exercise coach.
-- **Shortcut**: one click adds Super+Shift+J to jump to Jarvis from anywhere
+- **Shortcut**: one click adds Super+Shift+J to jump to Kyro from anywhere
   (only if that key is free on your computer).
-- **Online services**: a switch for each one Jarvis talks to (see Privacy).
+- **Online services**: a switch for each one Kyro talks to (see Privacy).
 
 **Settings → Accounts**
 - **AI assistant**: pick Claude or Codex and click *Sign in*. Omarchy's own
-  sign-in opens (it may open your browser); Jarvis notices when you're done.
+  sign-in opens (it may open your browser); Kyro notices when you're done.
   Claude runs with every tool switched off, so it can only answer; Codex runs
-  read-only in an empty folder. For voice, Jarvis uses Omarchy's dictation tool
+  read-only in an empty folder. For voice, Kyro uses Omarchy's dictation tool
   (Voxtype); if it isn't installed yet, clicking the mic opens its installer.
 - **Email**: pick Gmail, iCloud, Yahoo, Fastmail or Other, follow the link to
   make an app password, and sign in with your address and that password. It's
   checked with your mail server, then kept in your system keyring. Read-only:
-  Jarvis never marks mail as read, moves or sends anything. (Outlook and
+  Kyro never marks mail as read, moves or sends anything. (Outlook and
   Hotmail only allow Microsoft's own sign-in, so they aren't supported yet.)
 - **Govee**: lamps are found on your network automatically. If none show up,
   turn on *LAN Control* for each light in the Govee Home app, then click
@@ -79,8 +79,8 @@ their background work.
 **Discord** pings and DMs come from Discord's desktop notifications (Discord →
 User Settings → Notifications → Enable Desktop Notifications). The live voice
 strip needs the [ynnad.discord-stream](https://github.com/Ynnad242/omarchy-discord-overlay)
-overlay, which shares its voice state with Jarvis and hides its floating
-widgets while Jarvis is on screen.
+overlay, which shares its voice state with Kyro and hides its floating
+widgets while Kyro is on screen.
 
 **Exercise coach**: on by default. After 15 minutes on YouTube, TikTok,
 Instagram, Reddit, X, Facebook, Twitch or Snapchat you get one notification and
@@ -91,7 +91,7 @@ a short upper-body set to do; nothing is ever locked. When you've done it, hold
 
 | Key | Does |
 |---|---|
-| Super+1, or your shortcut | Go to Jarvis |
+| Super+1, or your shortcut | Go to Kyro |
 | 1 2 3 4 | Home, Tasks, Stocks, Settings |
 | Esc | Back to Home |
 | / | Type a question for the assistant |
@@ -107,12 +107,12 @@ stay on your computer.
 
 ## Update
 
-Jarvis updates itself. It checks GitHub when it starts and every 6 hours, and
+Kyro updates itself. It checks GitHub when it starts and every 6 hours, and
 installs a new version right away at start, or later once you leave workspace
 1, then tells you with a notification (Settings → General shows what changed). Settings → General shows your version,
 has an *Update* button, and lets you turn automatic updates off. Updates go
 through `omarchy plugin update`, which checks the new files and keeps the old
-version if anything is wrong. If you edited Jarvis's files yourself, it won't
+version if anything is wrong. If you edited Kyro's files yourself, it won't
 overwrite them.
 
 ## Uninstall
@@ -121,8 +121,8 @@ overwrite them.
 omarchy plugin remove ynnad.jarvis
 ```
 
-If you added the shortcut, delete the Jarvis line at the end of
-`~/.config/hypr/bindings.lua`. To remove your Jarvis data too (tasks, screen
+If you added the shortcut, delete the Kyro line at the end of
+`~/.config/hypr/bindings.lua`. To remove your Kyro data too (tasks, screen
 time, settings), sign out of email under Settings → Accounts first (that clears
 its keyring entry), then:
 
@@ -132,7 +132,7 @@ rm -rf ~/.local/state/jarvis ~/.config/jarvis
 
 ## Privacy
 
-Everything Jarvis records stays on this computer. There is no Jarvis account,
+Everything Kyro records stays on this computer. There is no Kyro account,
 no analytics and no tracking; the only things sent anywhere are listed under
 online services below.
 
@@ -179,12 +179,12 @@ time, coach history and caches. To remove everything, delete
 
 - **No secrets in files you'd share.** The email password lives in your system
   keyring; the Govee key in `~/.config/jarvis/govee.json`, readable only by
-  you; Jarvis's folders are private to you (`chmod 700`). Nothing secret is
+  you; Kyro's folders are private to you (`chmod 700`). Nothing secret is
   in this repository or its history.
 - **Nothing you type reaches a shell.** Questions, addresses and keys go to the
   helpers as arguments or on stdin, never pasted into a command line. Text from
   outside (email, Discord, stock names) is always shown as plain text.
-- **No server.** Jarvis listens on nothing except UDP 4002 for your lamps'
+- **No server.** Kyro listens on nothing except UDP 4002 for your lamps'
   replies, and only accepts those from private addresses, about the sender
   itself, up to 32 lamps.
 - **Everything online uses HTTPS** (IMAP over TLS), with size limits on
@@ -193,8 +193,8 @@ time, coach history and caches. To remove everything, delete
 - **The AI can't act.** Claude runs with every tool switched off; Codex runs
   in a read-only sandbox in an empty folder. They get only the summary listed
   under Privacy, never your email.
-- **Links** Jarvis opens are `https://` pages only.
-- Like any shell plugin, Jarvis's functions can be called by other programs
+- **Links** Kyro opens are `https://` pages only.
+- Like any shell plugin, Kyro's functions can be called by other programs
   running as you (`omarchy-shell shell call`); those programs could already
   read and change your files, so this isn't a boundary.
 
@@ -207,15 +207,15 @@ Most motion follows Omarchy's animation setting (`omarchy toggle animations`).
 
 ## Licenses
 
-Jarvis's code is MIT licensed (see `LICENSE`). It bundles no fonts or images;
+Kyro's code is MIT licensed (see `LICENSE`). It bundles no fonts or images;
 it uses fonts already on the system: Adwaita Sans (SIL OFL 1.1), JetBrainsMono
 Nerd Font (SIL OFL 1.1, icons MIT/OFL), Liberation Sans (SIL OFL 1.1), C059 (URW base35,
 AGPL-3.0 with font exception). Data from Yahoo Finance, Open-Meteo and Govee
-is subject to their own terms; Jarvis is for personal use. Stock data comes
+is subject to their own terms; Kyro is for personal use. Stock data comes
 from Yahoo Finance's public, unofficial endpoints, which can change or stop
 working without notice.
 
-Jarvis is not affiliated with or endorsed by Discord, Govee, Yahoo, Open-Meteo
+Kyro is not affiliated with or endorsed by Discord, Govee, Yahoo, Open-Meteo
 or Omarchy.
 
 ## Development

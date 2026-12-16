@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Govee bridge for the Jarvis dashboard.
+"""Govee bridge for the Kyro dashboard.
 
 Lights are driven over Govee's local LAN API (UDP, no account, no internet):
 discovery on multicast 239.255.255.250:4001, commands to <light>:4003,
@@ -121,7 +121,7 @@ class Lan:
             return False
         ip = addr[0]
         # Only trust replies from a private address, about that same address,
-        # and keep the table small: a device on the network can't point Jarvis
+        # and keep the table small: a device on the network can't point Kyro
         # at some other host or flood the list.
         try:
             import ipaddress

@@ -164,9 +164,9 @@ Item {
   property string mailProvider: "gmail"
   readonly property var mailHelp: ({
     gmail: { name: "Gmail", url: "https://myaccount.google.com/apppasswords", first: "https://myaccount.google.com/signinoptions/twosv",
-             steps: "Turn on 2-Step Verification first (Google hides app passwords until you do), then create an app password named Jarvis and paste the 16 letters below. Work or school accounts may not allow this." },
-    icloud: { name: "iCloud", url: "https://account.apple.com/account/manage", steps: "Sign-In and Security → App-Specific Passwords → create one named Jarvis." },
-    yahoo: { name: "Yahoo", url: "https://login.yahoo.com/account/security", steps: "Account security → Generate app password → name it Jarvis." },
+             steps: "Turn on 2-Step Verification first (Google hides app passwords until you do), then create an app password named Kyro and paste the 16 letters below. Work or school accounts may not allow this." },
+    icloud: { name: "iCloud", url: "https://account.apple.com/account/manage", steps: "Sign-In and Security → App-Specific Passwords → create one named Kyro." },
+    yahoo: { name: "Yahoo", url: "https://login.yahoo.com/account/security", steps: "Account security → Generate app password → name it Kyro." },
     fastmail: { name: "Fastmail", url: "https://app.fastmail.com/settings/security/apps", steps: "Settings → Privacy & Security → Manage app passwords → New, with IMAP access." },
     other: { name: "Other", url: "", steps: "Use your provider's IMAP server and, if it offers one, an app password instead of your main password." }
   })
@@ -217,7 +217,7 @@ Item {
           }
           Status {
             t: pane.t
-            text: "Read-only: Jarvis never marks mail as read, moves or sends anything. The password is kept in your system keyring."
+            text: "Read-only: Kyro never marks mail as read, moves or sends anything. The password is kept in your system keyring."
             size: 11
             color: pane.t.textFaint
           }
@@ -333,7 +333,7 @@ Item {
         Status {
           t: pane.t
           visible: pane.app && !pane.app.shows("home")
-          text: "The Home card is hidden (Settings → Dashboard), so Jarvis isn't looking for lamps."
+          text: "The Home card is hidden (Settings → Dashboard), so Kyro isn't looking for lamps."
           color: pane.t.yellow
         }
 

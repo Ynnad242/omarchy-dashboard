@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Keep Jarvis up to date from GitHub, printing one JSON line.
+"""Keep Kyro up to date from GitHub, printing one JSON line.
 
   update.py check   is there a newer version on GitHub?
   update.py apply   update now (through `omarchy plugin update`, which checks
                     the new files and rolls back if they're broken)
 
-Jarvis is installed by `omarchy plugin add`, which makes the plugin folder a
+Kyro is installed by `omarchy plugin add`, which makes the plugin folder a
 git checkout of the repository. Updates only ever fast-forward to what's on
 GitHub; if the folder has local edits or its own commits, nothing is touched.
 The result of the last apply is kept in ~/.local/state/jarvis/update.json, so
-Jarvis can say how it went after it reloads.
+Kyro can say how it went after it reloads.
 """
 
 import json
@@ -99,7 +99,7 @@ def check():
                     error="This copy has its own changes, so it isn't updated automatically")
     if git("status", "--porcelain", "--untracked-files=no").strip():
         return dict(base, status="local", available=True, canApply=False, latest=latest or ver, notes=notes,
-                    error="Files in the Jarvis folder were edited, so it can't update safely")
+                    error="Files in the Kyro folder were edited, so it can't update safely")
     return dict(base, status="available", available=True, canApply=True, latest=latest or ver, notes=notes)
 
 
@@ -132,7 +132,7 @@ def main():
         else:
             out(status="error", error="unknown command")
             sys.exit(2)
-    except Exception as e:  # never crash without a JSON line Jarvis can show
+    except Exception as e:  # never crash without a JSON line Kyro can show
         out(status="error", available=False, current=current()[0], error=friendly(e))
 
 

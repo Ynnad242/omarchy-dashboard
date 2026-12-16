@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stock data for the Jarvis dashboard, from Yahoo Finance's public chart and
+"""Stock data for the Kyro dashboard, from Yahoo Finance's public chart and
 search endpoints (no account or key; unofficial, so it can change or rate
 limit). Runs while the dashboard is open.
 

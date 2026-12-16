@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Jarvis mail: your recent important email over IMAP, read-only.
+"""Kyro mail: your recent important email over IMAP, read-only.
 
   mail.py login     sign in; reads {"provider", "address", "password",
                     "host", "port", "security"} as JSON on stdin, checks it
@@ -89,7 +89,7 @@ def keyring_get(address):
 
 
 def keyring_set(address, password):
-    r = subprocess.run(["secret-tool", "store", "--label", "Jarvis mail (%s)" % address,
+    r = subprocess.run(["secret-tool", "store", "--label", "Kyro mail (%s)" % address,
                         "service", SERVICE, "account", address],
                        input=password, capture_output=True, text=True, timeout=30)
     if r.returncode != 0:

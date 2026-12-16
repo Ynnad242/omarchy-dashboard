@@ -6,7 +6,7 @@ import qs.Commons
 import "MockData.js" as Mock
 import "Layout.js" as Layout
 
-// Jarvis: a home-screen app that lives on workspace 1. The shell starts it,
+// Kyro: a home-screen app that lives on workspace 1. The shell starts it,
 // it keeps its own window on workspace 1 (no Hyprland rule needed), and it stays there.
 // `omarchy-shell shell summon ynnad.jarvis` (Super+Shift+J) jumps to it,
 // and reopens it if it was closed.
@@ -75,7 +75,7 @@ Item {
     if (key === "goveeCloud" && govee.running) { govee.running = false; Qt.callLater(function() { govee.running = root.onScreen }) }
   }
 
-  // Erase what Jarvis has recorded: screen time, coach history, caches.
+  // Erase what Kyro has recorded: screen time, coach history, caches.
   Process { id: eraseProc }
   function eraseData() {
     eraseProc.command = ["rm", "-f", root.stateDir + "/screentime.json", root.stateDir + "/coach.json",
@@ -152,7 +152,7 @@ Item {
       chat.clear()
     }
   }
-  // Tell other plugins (the Discord overlay) when Jarvis is on screen, so
+  // Tell other plugins (the Discord overlay) when Kyro is on screen, so
   // their floating widgets can stand aside. Memory-only, in $XDG_RUNTIME_DIR.
   FileView {
     id: onScreenFile
@@ -160,14 +160,14 @@ Item {
     printErrors: false
   }
   // Keep the window on workspace 1 by itself, so nobody has to add a Hyprland
-  // rule. It looks for its own window (class org.quickshell, title Jarvis)
+  // rule. It looks for its own window (class org.quickshell, title Kyro)
   // and moves it there quietly if it's anywhere else. Off in Settings for
   // anyone who wants it somewhere else.
   function homeWindow() {
     var list = Hyprland.toplevels ? Hyprland.toplevels.values : []
     for (var i = 0; i < list.length; i++) {
       var w = list[i], ipc = w.lastIpcObject || {}
-      if (w.title === "Jarvis" && (ipc.class === undefined || ipc.class === "org.quickshell")) return w
+      if ((w.title === "Kyro" || w.title === "Jarvis") && (ipc.class === undefined || ipc.class === "org.quickshell")) return w
     }
     return null
   }
@@ -201,7 +201,7 @@ Item {
   // editing files: AI sign-in uses Omarchy's own account manager, email keeps
   // its app password in the system keyring, the Govee key is checked before
   // it's saved, and the firewall rule asks for your password through polkit.
-  // Keep Jarvis's folders readable only by you (they hold your tasks, screen
+  // Keep Kyro's folders readable only by you (they hold your tasks, screen
   // time and settings), even on a computer shared with others.
   Process {
     running: !root.demo
@@ -318,7 +318,7 @@ Item {
     if (root.mail.status === "ok" && root.safeUrl(root.mail.web)) Qt.openUrlExternally(root.mail.web)
     else root.openAccounts()
   }
-  // Links Jarvis opens are https pages only (never file:// or other schemes).
+  // Links Kyro opens are https pages only (never file:// or other schemes).
   function safeUrl(u) { return /^https:\/\/[A-Za-z0-9.-]+(\/[^\s]*)?$/.test(String(u || "")) }
   function openAccounts() { root.page = 3; settingsPage.tab = "accounts" }
   // Rows for the inbox card.
@@ -365,7 +365,7 @@ Item {
         try { r = JSON.parse(text).range || "" } catch (e) {}
         if (!r) { root.lampsAllow = { busy: false, ok: false, error: "couldn't tell which network you're on", range: "" }; return }
         root.lampsAllow = { busy: true, ok: false, error: "", range: r }
-        ufwProc.command = ["pkexec", "ufw", "allow", "from", r, "to", "any", "port", "4002", "proto", "udp", "comment", "Govee LAN (Jarvis)"]
+        ufwProc.command = ["pkexec", "ufw", "allow", "from", r, "to", "any", "port", "4002", "proto", "udp", "comment", "Govee LAN (Kyro)"]
         ufwProc.running = true
       }
     }
@@ -392,7 +392,7 @@ Item {
   function addShortcut() { if (!shortcutProc.running) { shortcutProc.command = ["python3", "-I", root.script("setup.py"), "shortcut-add"]; shortcutProc.running = true } }
 
   // ---- Updates (update.py) -----------------------------------------------------
-  // Checked a few seconds after Jarvis starts and every 6 hours. With "Update
+  // Checked a few seconds after Kyro starts and every 6 hours. With "Update
   // automatically" on, a new version is installed at start, or later once you
   // leave workspace 1, so it never reloads under your hands. The update runs
   // detached, because the new files make the shell reload this plugin.
@@ -432,7 +432,7 @@ Item {
       else root.updatePending = true
     } else if (root.updateNotified !== m.latest) {
       root.updateNotified = m.latest
-      Quickshell.execDetached(["notify-send", "-a", "Jarvis", "Jarvis " + m.latest + " is ready", "Open Settings to update."])
+      Quickshell.execDetached(["notify-send", "-a", "Kyro", "Kyro " + m.latest + " is ready", "Open Settings to update."])
     }
   }
   function applyUpdate() {
@@ -461,8 +461,8 @@ Item {
       if (!j || j.seen !== false || root.demo) return
       root.updateApplying = false
       updateGiveUp.stop()
-      if (j.ok) Quickshell.execDetached(["notify-send", "-a", "Jarvis", "Jarvis updated to " + j.after, "Settings → General shows what changed."])
-      else Quickshell.execDetached(["notify-send", "-a", "Jarvis", "Jarvis couldn't update", String(j.error || "")])
+      if (j.ok) Quickshell.execDetached(["notify-send", "-a", "Kyro", "Kyro updated to " + j.after, "Settings → General shows what changed."])
+      else Quickshell.execDetached(["notify-send", "-a", "Kyro", "Kyro couldn't update", String(j.error || "")])
       j.seen = true
       setText(JSON.stringify(j) + "\n")
       if (!j.ok) root.checkUpdates()
@@ -955,7 +955,7 @@ Item {
   // ---- the window -----------------------------------------------------------------
   FloatingWindow {
     id: win
-    title: "Jarvis"
+    title: "Kyro"
     visible: true
     color: theme.base
     implicitWidth: 1600
@@ -1008,7 +1008,7 @@ Item {
         onClicked: stage.forceActiveFocus()
       }
 
-      // The Jarvis mark, top left, level with the greeting. Click: Home.
+      // The Kyro mark, top left, level with the greeting. Click: Home.
       Item {
         id: logo
         z: 20
@@ -1018,7 +1018,7 @@ Item {
         opacity: root.live ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: Style.duration(260) } }
         Accessible.role: Accessible.Button
-        Accessible.name: "Jarvis, go to Home"
+        Accessible.name: "Kyro, go to Home"
         Rectangle {
           anchors.fill: parent
           radius: width / 2

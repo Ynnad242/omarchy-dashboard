@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Small setup steps Settings can run for you, each printing one JSON line.
 
-  setup.py shortcut-status   is the Jarvis shortcut in bindings.lua, and is
+  setup.py shortcut-status   is the Kyro shortcut in bindings.lua, and is
                              Super+Shift+J free?
   setup.py shortcut-add      add Super+Shift+J to ~/.config/hypr/bindings.lua
                              (only if that key is free and it isn't there yet)
@@ -36,7 +36,7 @@ def key_taken():
     except (OSError, ValueError, subprocess.SubprocessError):
         return False
     for b in binds:
-        mine = "ynnad.jarvis" in str(b.get("arg", "")) or b.get("description") == "Jarvis"
+        mine = "ynnad.jarvis" in str(b.get("arg", "")) or b.get("description") == "Kyro"
         if b.get("modmask") == SUPER | SHIFT and str(b.get("key", "")).upper() == "J" and not mine:
             return True
     return False
@@ -54,7 +54,7 @@ def add():
     if key_taken():
         return out(type="shortcut", added=False, ok=False, error="Super+Shift+J already does something else on this computer")
     with open(BINDINGS, "a") as f:
-        f.write("\n-- Jarvis: jump to the dashboard (added from Jarvis's Settings).\n" + LINE + "\n")
+        f.write("\n-- Kyro: jump to the dashboard (added from Kyro's Settings).\n" + LINE + "\n")
     out(type="shortcut", added=True, ok=True)
 
 

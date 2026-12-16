@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Current weather for the Jarvis header, as one JSON line on stdout.
+"""Current weather for the Kyro header, as one JSON line on stdout.
 
 Uses the same sources as Omarchy's own weather panel, so the two agree:
 the location saved in ~/.local/state/omarchy/settings/weather.json, or with

@@ -20,7 +20,7 @@ QtObject {
   function px(v) { return Math.round(v * t.u) }
 
   // One type scale (about 1.2x per step) and one spacing scale; every text
-  // size and gap in Jarvis comes from these. Three text values (text,
+  // size and gap in Kyro comes from these. Three text values (text,
   // textDim, textFaint) and three weights (Normal, DemiBold, Bold).
   readonly property var typeScale: [9, 11, 13, 15, 20, 26, 32]
   readonly property var spaceScale: [2, 4, 6, 8, 12, 16, 24, 32]

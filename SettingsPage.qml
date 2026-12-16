@@ -191,18 +191,18 @@ Item {
         label: "Show seconds"
         JToggle { t: page.t; on: page.settings.seconds !== false; Accessible.name: "Show seconds"; onFlipped: function(v) { page.setSetting("seconds", v) } }
       }
-      GroupHead { text: "Jarvis" }
+      GroupHead { text: "Kyro" }
       Row2 {
-        label: "Keep Jarvis on workspace 1"
+        label: "Keep Kyro on workspace 1"
         hint: "Moves its window back there if it ends up somewhere else"
-        JToggle { t: page.t; on: page.settings.pinWorkspace !== false; Accessible.name: "Keep Jarvis on workspace 1"; onFlipped: function(v) { page.setSetting("pinWorkspace", v) } }
+        JToggle { t: page.t; on: page.settings.pinWorkspace !== false; Accessible.name: "Keep Kyro on workspace 1"; onFlipped: function(v) { page.setSetting("pinWorkspace", v) } }
       }
       Row2 {
         label: "Shortcut"
-        hint: !page.app ? "" : page.app.shortcut.added ? "Super+Shift+J jumps to Jarvis (and reopens it if closed)"
+        hint: !page.app ? "" : page.app.shortcut.added ? "Super+Shift+J jumps to Kyro (and reopens it if closed)"
             : page.app.shortcut.error ? page.app.shortcut.error
             : page.app.shortcut.taken ? "Super+Shift+J already does something else here; Super+1 still works"
-            : "Add Super+Shift+J to jump to Jarvis from anywhere"
+            : "Add Super+Shift+J to jump to Kyro from anywhere"
         SButton {
           t: page.t
           label: page.app && page.app.shortcut.added ? "Added  ✓" : "Add"
@@ -236,7 +236,7 @@ Item {
       }
       Row2 {
         label: "Update automatically"
-        hint: "When Jarvis starts, or when you're away from workspace 1"
+        hint: "When Kyro starts, or when you're away from workspace 1"
         JToggle { t: page.t; on: page.settings.autoUpdate !== false; Accessible.name: "Update automatically"; onFlipped: function(v) { page.setSetting("autoUpdate", v) } }
       }
       GroupHead { text: "Exercise coach" }
@@ -287,7 +287,7 @@ Item {
           width: parent.width
           wrapMode: Text.Wrap
           elide: Text.ElideNone
-          text: "Everything Jarvis records stays on this computer, in ~/.local/state/jarvis and ~/.config/jarvis. These online services are only asked for data while workspace 1 is on screen, and the AI assistant only when you ask it something:"
+          text: "Everything Kyro records stays on this computer, in ~/.local/state/jarvis and ~/.config/jarvis. These online services are only asked for data while workspace 1 is on screen, and the AI assistant only when you ask it something:"
           size: 11
           color: page.t.textDim
           lineHeight: 1.2
