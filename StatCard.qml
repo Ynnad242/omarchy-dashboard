@@ -64,7 +64,7 @@ GlassCard {
       text: stat.format(stat.model.kind, stat.shownValue * stat.ease(stat.progress * 1.25))
       size: stat.model.kind === "text" ? 20 : 28
       font.weight: Font.DemiBold
-      color: stat.model.kind === "text" ? stat.t.textFaint : stat.t.text
+      color: stat.model.kind === "text" ? stat.t.textFaint : stat.cur ? stat.lineColor : stat.t.text
     }
 
     // Change, as plain text: "↓ 8% vs your average".
