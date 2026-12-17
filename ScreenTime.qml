@@ -72,12 +72,17 @@ Item {
     return s
   }
   function minutesToday() { rev; return totalOn(today()) / 60 }
-  function topApps(n) {
+  // The most-used apps from `from` days ago up to today (0 = just today).
+  function topApps(n, from) {
     rev
-    var d = days[today()]
-    if (!d) return []
+    var sum = {}
+    for (var o = -(from || 0); o <= 0; o++) {
+      var d = days[isoOffset(o)]
+      if (!d || !d.apps) continue
+      for (var a in d.apps) sum[a] = (sum[a] || 0) + d.apps[a]
+    }
     var list = []
-    for (var a in d.apps) list.push({ name: a, minutes: d.apps[a] / 60 })
+    for (var k in sum) list.push({ name: k, minutes: sum[k] / 60 })
     list.sort(function(x, y) { return y.minutes - x.minutes })
     var tones = ["accent", "n", "n", "n", "n"]
     list = list.slice(0, n)
@@ -129,7 +134,9 @@ Item {
       day: { bars: day, current: Math.floor(now.getHours() / 2) },
       week: { bars: week, current: weekday },
       month: { bars: month, current: 4 },
-      apps: topApps(5)
+      // Top apps for the same span as each view: today, this week so far,
+      // and the five weeks the month view shows.
+      apps: { day: topApps(5, 0), week: topApps(5, weekday), month: topApps(5, 28 + weekday) }
     }
   }
 

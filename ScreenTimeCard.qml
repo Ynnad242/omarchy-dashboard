@@ -10,7 +10,7 @@ GlassCard {
   property string range: "week"
   readonly property var bars: (chartData[range] && chartData[range].bars) || []
   readonly property int current: chartData[range] ? chartData[range].current : -1
-  readonly property var apps: chartData.apps || []
+  readonly property var apps: Array.isArray(chartData.apps) ? chartData.apps : ((chartData.apps || {})[range] || [])
   property int hoverIndex: -1
 
   signal rangePicked(string range)
@@ -220,14 +220,14 @@ GlassCard {
         wrapMode: Text.Wrap
         elide: Text.ElideNone
         t: card.t
-        text: "Tracking started today.\nApps show up here as you use them."
+        text: "Nothing tracked " + (card.range === "day" ? "today" : "in this span") + " yet.\nApps show up here as you use them."
         size: 11
         color: card.t.textFaint
       }
       JText {
         id: appsTitle
         t: card.t
-        text: "Top apps"
+        text: card.range === "day" ? "Top apps today" : card.range === "week" ? "Top apps this week" : "Top apps, last 5 weeks"
         size: 11
         color: card.t.textDim
       }
