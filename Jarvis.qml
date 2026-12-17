@@ -712,7 +712,7 @@ Item {
     var rows = [], sum = 0
     for (var i = 0; i < root.watchlist.length; i++) {
       var q = root.quotes[root.watchlist[i]]
-      if (q && q.price !== null) { rows.push({ sym: q.symbol, price: q.price, change: q.pct }); sum += q.pct }
+      if (q && q.price !== null) { rows.push({ sym: q.symbol, price: q.price, change: q.pct, spark: q.spark || [] }); sum += q.pct }
     }
     if (rows.length) {
       var first = root.quotes[root.watchlist[0]]

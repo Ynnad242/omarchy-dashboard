@@ -16,7 +16,12 @@ GlassCard {
   // The watchlist's chart fills the tile: edge to edge, under the number,
   // at whatever size the card is.
   readonly property bool bigChart: ticker.length > 0
-  readonly property color lineColor: model.tone === "green" || model.tone === "red" ? t.tone(model.tone) : t.textDim
+  // The stock on show: the number, the chart and the ticker all follow it.
+  readonly property var cur: ticker.length > 0 ? ticker[tickerIndex % ticker.length] : null
+  readonly property real shownValue: cur ? cur.change : (model.value || 0)
+  readonly property var shownSpark: cur && cur.spark && cur.spark.length > 1 ? cur.spark : (model.spark || [])
+  readonly property color lineColor: cur ? (cur.change >= 0 ? t.green : t.red)
+    : model.tone === "green" || model.tone === "red" ? t.tone(model.tone) : t.textDim
 
   function format(kind, v) {
     switch (kind) {
@@ -56,7 +61,7 @@ GlassCard {
       anchors.left: parent.left
       anchors.top: label.bottom
       anchors.topMargin: stat.t.px(12)
-      text: stat.format(stat.model.kind, (stat.model.value || 0) * stat.ease(stat.progress * 1.25))
+      text: stat.format(stat.model.kind, stat.shownValue * stat.ease(stat.progress * 1.25))
       size: stat.model.kind === "text" ? 20 : 28
       font.weight: Font.DemiBold
       color: stat.model.kind === "text" ? stat.t.textFaint : stat.t.text
@@ -108,18 +113,27 @@ GlassCard {
         elide: Text.ElideRight
         size: 11
         property var row: stat.ticker.length > 0 ? stat.ticker[stat.tickerIndex % stat.ticker.length] : null
-        text: row ? row.sym + "  " + row.price.toFixed(2) + "  " + (row.change >= 0 ? "+" : "") + row.change.toFixed(2) + "%" : ""
-        color: !row ? stat.t.textFaint : row.change >= 0 ? stat.t.green : stat.t.red
+        text: row ? row.sym + "  " + row.price.toFixed(2) : ""
+        font.weight: Font.DemiBold
+        color: !row ? stat.t.textFaint : stat.t.text
       }
 
       SequentialAnimation {
         id: tickSwap
-        NumberAnimation { target: tickText; property: "opacity"; to: 0; duration: Style.duration(140) }
+        ParallelAnimation {
+          NumberAnimation { target: tickText; property: "opacity"; to: 0; duration: Style.duration(140) }
+          NumberAnimation { target: value; property: "opacity"; to: 0; duration: Style.duration(140) }
+          NumberAnimation { target: bigSpark; property: "opacity"; to: 0; duration: Style.duration(140) }
+        }
         ScriptAction { script: stat.tickerIndex++ }
-        NumberAnimation { target: tickText; property: "opacity"; to: 1; duration: Style.duration(180) }
+        ParallelAnimation {
+          NumberAnimation { target: tickText; property: "opacity"; to: 1; duration: Style.duration(180) }
+          NumberAnimation { target: value; property: "opacity"; to: 1; duration: Style.duration(180) }
+          NumberAnimation { target: bigSpark; property: "opacity"; to: 1; duration: Style.duration(180) }
+        }
       }
       Timer {
-        interval: 3500
+        interval: 6000
         repeat: true
         running: stat.shown && stat.ticker.length > 1
         onTriggered: tickSwap.restart()
@@ -127,6 +141,7 @@ GlassCard {
     }
 
     Sparkline {
+      id: bigSpark
       visible: stat.bigChart
       z: -1
       readonly property real side: stat.t.swiss ? 0 : stat.pad
@@ -135,7 +150,7 @@ GlassCard {
       width: stat.width - 2
       height: parent.height - y + side - 1
       cornerRadius: Math.max(0, stat.t.radius - 1)
-      values: stat.model.spark || []
+      values: stat.shownSpark
       color: stat.lineColor
       lineWidth: 2
       progress: stat.progress

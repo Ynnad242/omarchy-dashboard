@@ -98,11 +98,11 @@ function build(now) {
       { title: "Back up dotfiles", done: false, due: "" }
     ],
     stocks: [
-      { sym: "NVDA", price: 142.18, change: 2.31 },
-      { sym: "AAPL", price: 228.40, change: -0.42 },
-      { sym: "TSLA", price: 251.09, change: 1.12 },
-      { sym: "AMD", price: 156.77, change: 0.86 },
-      { sym: "SPY", price: 598.12, change: 0.37 }
+      { sym: "NVDA", price: 142.18, change: 2.31, spark: [138.9,139.4,139.1,140.2,140.8,140.3,141.5,141.2,142.0,142.18] },
+      { sym: "AAPL", price: 228.40, change: -0.42, spark: [229.4,229.6,229.1,228.9,229.2,228.7,228.5,228.8,228.3,228.40] },
+      { sym: "TSLA", price: 251.09, change: 1.12, spark: [248.3,249.1,248.6,249.8,250.4,249.9,250.7,251.3,250.8,251.09] },
+      { sym: "AMD", price: 156.77, change: 0.86, spark: [155.4,155.1,155.9,156.2,155.8,156.4,156.1,156.9,156.5,156.77] },
+      { sym: "SPY", price: 598.12, change: 0.37, spark: [595.9,596.4,596.1,597.0,596.8,597.5,597.2,597.9,598.3,598.12] }
     ],
     stocksSpark: [0.1, -0.2, 0.3, 0.2, 0.6, 0.5, 0.9, 0.8, 1.1, 1.24],
     system: { cpu: 23, gpu: 37, ram: 61, disk: 48, cpuTemp: 52, gpuTemp: 44, mouse: { name: "Wireless mouse", battery: 82, dpi: 1600, profile: "Profile 1" } }
