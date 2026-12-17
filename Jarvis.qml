@@ -727,12 +727,15 @@ Item {
   ScreenTime { id: screenTime }
 
   // ---- CPU / RAM / disk, every 3s while on screen ---------------------------------
-  property var sys: ({ cpu: 0, ram: 0, disk: 0 })
+  property var sys: ({ cpu: 0, ram: 0, disk: 0, gpu: -1 })
   property var cpuPrev: null
   Process {
     id: sysProc
     command: ["sh", "-c", "head -1 /proc/stat; grep -E '^(MemTotal|MemAvailable):' /proc/meminfo; df -P / | tail -1; " +
-              "for h in /sys/class/hwmon/hwmon*; do case $(cat $h/name 2>/dev/null) in k10temp|coretemp|zenpower) echo TEMP cpu $(cat $h/temp1_input 2>/dev/null);; amdgpu|nouveau) echo TEMP gpu $(cat $h/temp1_input 2>/dev/null);; esac; done"]
+              "for h in /sys/class/hwmon/hwmon*; do case $(cat $h/name 2>/dev/null) in k10temp|coretemp|zenpower) echo TEMP cpu $(cat $h/temp1_input 2>/dev/null);; amdgpu|nouveau) echo TEMP gpu $(cat $h/temp1_input 2>/dev/null);; esac; done; " +
+              // GPU use: an Nvidia card if there is one (it's the main GPU then), else AMD/Intel's own counter.
+              "n=$(command -v nvidia-smi >/dev/null && timeout 2 nvidia-smi --query-gpu=utilization.gpu,temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -1); " +
+              "if [ -n \"$n\" ]; then echo NVGPU $n; else for f in /sys/class/drm/card*/device/gpu_busy_percent; do [ -r $f ] && echo GPU $(cat $f) && break; done; fi"]
     property var lines: []
     stdout: SplitParser { onRead: function(l) { sysProc.lines.push(l) } }
     onRunningChanged: if (!running) {
@@ -742,10 +745,17 @@ Item {
     }
   }
   function readSys(lines) {
-    var cpu = root.sys.cpu, ram = root.sys.ram, disk = root.sys.disk, total = 0, avail = 0, temps = {}
+    var cpu = root.sys.cpu, ram = root.sys.ram, disk = root.sys.disk, total = 0, avail = 0, temps = {}, gpu = -1, nvTemp = 0
     for (var i = 0; i < lines.length; i++) {
       var l = lines[i]
-      if (l.indexOf("TEMP ") === 0) {
+      if (l.indexOf("NVGPU ") === 0) {
+        var ng = l.slice(6).split(/[ ,]+/).map(Number)
+        if (!isNaN(ng[0])) gpu = Math.round(ng[0])
+        if (ng[1] > 0) nvTemp = Math.round(ng[1])
+      } else if (l.indexOf("GPU ") === 0) {
+        var gb = parseInt(l.slice(4))
+        if (!isNaN(gb)) gpu = gb
+      } else if (l.indexOf("TEMP ") === 0) {
         var tp = l.split(" ")
         if (tp[2] && !temps[tp[1]]) temps[tp[1]] = Math.round(parseInt(tp[2]) / 1000)
       } else if (l.indexOf("cpu ") === 0) {
@@ -764,7 +774,7 @@ Item {
       }
     }
     if (total > 0) ram = Math.round(100 * (1 - avail / total))
-    root.sys = { cpu: cpu, ram: ram, disk: disk, cpuTemp: temps.cpu || 0, gpuTemp: temps.gpu || 0 }
+    root.sys = { cpu: cpu, ram: ram, disk: disk, gpu: gpu, cpuTemp: temps.cpu || 0, gpuTemp: nvTemp || temps.gpu || 0 }
   }
   Timer { interval: 3000; repeat: true; triggeredOnStart: true; running: root.onScreen; onTriggered: if (!sysProc.running) sysProc.running = true }
   // Fresh numbers before a spoken question (the timer only runs on screen).
@@ -939,7 +949,7 @@ Item {
       .filter(function(x) { return x })
     if (q.length) L.push("Watchlist: " + q.join(", ") + ".")
     if (!root.demo) {
-      var pc = "This PC: CPU " + root.sys.cpu + "%, RAM " + root.sys.ram + "%, disk " + root.sys.disk + "% full"
+      var pc = "This PC: CPU " + root.sys.cpu + "%" + (root.sys.gpu >= 0 ? ", GPU " + root.sys.gpu + "%" : "") + ", RAM " + root.sys.ram + "%, disk " + root.sys.disk + "% full"
       if (root.sys.cpuTemp) pc += ", CPU " + root.sys.cpuTemp + "\u00b0C"
       if (root.sys.gpuTemp) pc += ", GPU " + root.sys.gpuTemp + "\u00b0C"
       L.push(pc + ".")
@@ -1415,7 +1425,7 @@ Item {
             visible: root.shows("system") && opacity > 0.001
             x: pageArea.slot("system").x; y: pageArea.slot("system").y
             width: pageArea.slot("system").w; height: pageArea.slot("system").h
-            system: root.demo ? root.dash.system : ({ cpu: root.sys.cpu, ram: root.sys.ram, disk: root.sys.disk, cpuTemp: root.sys.cpuTemp, gpuTemp: root.sys.gpuTemp, mouse: null })
+            system: root.demo ? root.dash.system : ({ cpu: root.sys.cpu, ram: root.sys.ram, disk: root.sys.disk, gpu: root.sys.gpu, cpuTemp: root.sys.cpuTemp, gpuTemp: root.sys.gpuTemp, mouse: null })
             shown: root.homeShown
             order: 12
           }

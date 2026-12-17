@@ -13,6 +13,9 @@ GlassCard {
   signal clicked()
 
   // Trend lines are neutral unless the metric itself is a gain or loss.
+  // The watchlist's chart fills the tile: edge to edge, under the number,
+  // at whatever size the card is.
+  readonly property bool bigChart: ticker.length > 0
   readonly property color lineColor: model.tone === "green" || model.tone === "red" ? t.tone(model.tone) : t.textDim
 
   function format(kind, v) {
@@ -38,7 +41,8 @@ GlassCard {
       id: label
       t: stat.t
       anchors.left: parent.left
-      anchors.right: parent.right
+      anchors.right: stat.bigChart ? tickBox.left : parent.right
+      anchors.rightMargin: stat.bigChart ? stat.t.px(8) : 0
       anchors.top: parent.top
       text: stat.model.title || ""
       size: 13
@@ -86,10 +90,12 @@ GlassCard {
 
     // Watchlist ticker
     Item {
+      id: tickBox
       visible: stat.ticker.length > 0
-      anchors.left: parent.left
-      anchors.bottom: parent.bottom
-      width: parent.width * 0.55
+      // Top right, level with the title, so the chart has the rest.
+      anchors.right: parent.right
+      anchors.verticalCenter: label.verticalCenter
+      width: Math.min(parent.width * 0.55, tickText.implicitWidth)
       height: stat.t.px(16)
       clip: true
 
@@ -98,6 +104,8 @@ GlassCard {
         t: stat.t
         width: parent.width
         height: parent.height
+        horizontalAlignment: Text.AlignRight
+        elide: Text.ElideRight
         size: 11
         property var row: stat.ticker.length > 0 ? stat.ticker[stat.tickerIndex % stat.ticker.length] : null
         text: row ? row.sym + "  " + row.price.toFixed(2) + "  " + (row.change >= 0 ? "+" : "") + row.change.toFixed(2) + "%" : ""
@@ -118,10 +126,26 @@ GlassCard {
       }
     }
 
+    Sparkline {
+      visible: stat.bigChart
+      z: -1
+      readonly property real side: stat.t.swiss ? 0 : stat.pad
+      x: -side + 1
+      y: value.y + value.height * 0.55
+      width: stat.width - 2
+      height: parent.height - y + side - 1
+      cornerRadius: Math.max(0, stat.t.radius - 1)
+      values: stat.model.spark || []
+      color: stat.lineColor
+      lineWidth: 2
+      progress: stat.progress
+    }
+
     TapHandler { onTapped: stat.clicked() }
     HoverHandler { cursorShape: Qt.PointingHandCursor }
 
     Sparkline {
+      visible: !stat.bigChart
       anchors.right: parent.right
       anchors.bottom: parent.bottom
       width: Math.min(stat.t.px(110), parent.width * 0.42)

@@ -1,7 +1,7 @@
 import QtQuick
 import qs.Commons
 
-// The machine: CPU, memory, disk and temperature gauges, and the mouse
+// The machine: CPU, GPU, memory, disk and temperature gauges, and the mouse
 // Hubless manages. Temperatures show when the PC reports them.
 GlassCard {
   id: card
@@ -42,7 +42,9 @@ GlassCard {
         return { x: (width - rowW) / 2 + col * (f.d + g), y: (height - totalH) / 2 + row * (f.d + g) }
       }
       readonly property var items: {
-        var a = [{ v: card.system.cpu || 0, l: "CPU" }, { v: card.system.ram || 0, l: "RAM" }, { v: card.system.disk || 0, l: "Disk" }]
+        var a = [{ v: card.system.cpu || 0, l: "CPU" }]
+        if (card.system.gpu !== undefined && card.system.gpu >= 0) a.push({ v: card.system.gpu, l: "GPU" })
+        a.push({ v: card.system.ram || 0, l: "RAM" }, { v: card.system.disk || 0, l: "Disk" })
         return a
       }
       Repeater {
