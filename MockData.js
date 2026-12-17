@@ -105,7 +105,7 @@ function build(now) {
       { sym: "SPY", price: 598.12, change: 0.37 }
     ],
     stocksSpark: [0.1, -0.2, 0.3, 0.2, 0.6, 0.5, 0.9, 0.8, 1.1, 1.24],
-    system: { cpu: 23, ram: 61, disk: 48, mouse: { name: "Wireless mouse", battery: 82, dpi: 1600, profile: "Profile 1" } }
+    system: { cpu: 23, ram: 61, disk: 48, cpuTemp: 52, gpuTemp: 44, mouse: { name: "Wireless mouse", battery: 82, dpi: 1600, profile: "Profile 1" } }
   }
 }
 

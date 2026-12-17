@@ -1415,7 +1415,7 @@ Item {
             visible: root.shows("system") && opacity > 0.001
             x: pageArea.slot("system").x; y: pageArea.slot("system").y
             width: pageArea.slot("system").w; height: pageArea.slot("system").h
-            system: root.demo ? root.dash.system : ({ cpu: root.sys.cpu, ram: root.sys.ram, disk: root.sys.disk, mouse: null })
+            system: root.demo ? root.dash.system : ({ cpu: root.sys.cpu, ram: root.sys.ram, disk: root.sys.disk, cpuTemp: root.sys.cpuTemp, gpuTemp: root.sys.gpuTemp, mouse: null })
             shown: root.homeShown
             order: 12
           }
